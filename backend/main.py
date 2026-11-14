@@ -14,6 +14,7 @@ from backend.core.config import settings
 from backend.database.session import init_db
 from backend.scheduler.engine import start_scheduler, scheduler
 from backend.api.router import router as api_router
+from backend.api.studio_router import studio_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,6 +55,9 @@ app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
 # Include API Router
 app.include_router(api_router)
+
+# Include Studio Router (Tamil Realistic Reels Studio)
+app.include_router(studio_router)
 
 # Serve Dashboard Single Page App
 @app.get("/", response_class=HTMLResponse)

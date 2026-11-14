@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 Tamil Realistic Reels Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg: #0a0a0f;
+      --card: #111118;
+      --card-border: rgba(255,255,255,0.08);
+      --accent: #c084fc;
+      --accent-dim: rgba(192,132,252,0.15);
+      --accent-glow: rgba(192,132,252,0.25);
+      --amber: #f97316;
+      --amber-dim: rgba(249,115,22,0.15);
+      --text: #f8fafc;
+      --muted: #64748b;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --info: #38bdf8;
+      --header-h: 60px;
+      --nav-h: 52px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #2d2d3a; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* ═══ HEADER ═══ */
+    .studio-header {
+      height: var(--header-h);
+      background: rgba(17,17,24,0.95);
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .header-balance {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .balance-amount {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ═══ NAV TABS ═══ */
+    .studio-nav {
+      height: var(--nav-h);
+      background: var(--card);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+    .nav-tab.active {
+      color: var(--accent);
+      background: var(--accent-dim);
+      font-weight: 600;
+    }
+
+    .nav-tab .tab-icon { font-size: 15px; }
+
+    /* ═══ MAIN CONTENT ═══ */
+    .studio-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 28px 48px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ═══ CARDS ═══ */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card-sm { padding: 14px 16px; }
+
+    /* ═══ GRID HELPERS ═══ */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+
+    @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 800px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ═══ STAT CARD ═══ */
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 32px; font-weight: 800; margin: 6px 0 2px; line-height: 1; }
+    .stat-sub { font-size: 11px; color: var(--muted); }
+    .stat-icon { position: absolute; top: 16px; right: 16px; font-size: 22px; opacity: 0.6; }
+
+    /* ═══ SECTION HEADER ═══ */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title { font-size: 16px; font-weight: 700; }
+    .section-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:hover { background: #d8b4fe; transform: translateY(-1px); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #0a0a0f;
+      box-shadow: 0 4px 16px var(--amber-dim);
+    }
+    .btn-amber:hover { background: #fb923c; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-danger { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+
+    .btn-sm { padding: 6px 12px; font-size: 11px; gap: 5px; border-radius: 7px; }
+    .btn-xs { padding: 4px 9px; font-size: 11px; gap: 4px; border-radius: 6px; }
+    .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 12px; }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+    /* ═══ BADGES ═══ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-draft    { background: rgba(100,116,139,0.2); color: #94a3b8; }
+    .badge-generating { background: rgba(249,115,22,0.2); color: #fb923c; animation: pulse 1.5s ease infinite; }
+    .badge-ready    { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge-published { background: rgba(192,132,252,0.2); color: #d8b4fe; }
+    .badge-failed   { background: rgba(239,68,68,0.2); color: #f87171; }
+    .badge-pending  { background: rgba(100,116,139,0.2); color: #94a3b8; }
+    .badge-done     { background: rgba(34,197,94,0.2); color: #4ade80; }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+    /* ═══ FORM ELEMENTS ═══ */
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; font-weight: 500; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-textarea.tamil-script { font-family: 'Noto Sans Tamil', sans-serif; font-size: 15px; line-height: 1.8; min-height: 160px; }
+    .form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+    .form-select option { background: #1a1a2e; }
+
+    /* ═══ SLIDER ═══ */
+    .slider-container { position: relative; }
+    .form-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .slider-value {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* ═══ TOGGLE ═══ */
+    .toggle-wrap { display: flex; align-items: center; gap: 10px; }
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      cursor: pointer;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      border-radius: 24px;
+      transition: background 0.2s;
+      border: 1px solid var(--card-border);
+    }
+    .toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 2px; top: 2px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle input:checked + .toggle-track::after { transform: translateX(20px); }
+
+    /* ═══ ASPECT RATIO BUTTONS ═══ */
+    .ratio-group { display: flex; gap: 10px; }
+    .ratio-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .ratio-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ratio-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+    .ratio-preview { font-size: 18px; display: block; margin-bottom: 2px; }
+
+    /* ═══ GENDER TOGGLE ═══ */
+    .gender-group { display: flex; gap: 10px; }
+    .gender-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .gender-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .gender-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+    /* ═══ VISUAL STYLE CARDS ═══ */
+    .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .style-card {
+      padding: 14px 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .style-card:hover { border-color: var(--accent); background: var(--accent-dim); }
+    .style-card.active { border-color: var(--accent); background: var(--accent-dim); box-shadow: 0 0 12px var(--accent-glow); }
+    .style-card .style-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+    .style-card .style-name { font-size: 11px; font-weight: 600; color: var(--text); }
+
+    /* ═══ ANALYZE BUTTON ═══ */
+    .analyze-btn-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* ═══ SPINNER ═══ */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ═══ PROJECT CARDS ═══ */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .project-card:hover { transform: translateY(-2px); border-color: rgba(192,132,252,0.3); }
+
+    .project-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+    }
+
+    .project-thumb video {
+      width: 100%; height: 100%; object-fit: cover;
+      position: absolute; inset: 0;
+    }
+
+    .project-info { padding: 14px; }
+    .project-name { font-size: 14px; font-weight: 700; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .project-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .project-actions { display: flex; gap: 8px; }
+
+    /* ═══ QUEUE ITEM ═══ */
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    /* ═══ SCENE CARDS ═══ */
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+    .scene-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .scene-card.generating { border-color: var(--amber); box-shadow: 0 0 12px rgba(249,115,22,0.2); }
+    .scene-card.done { border-color: var(--success); }
+    .scene-card.failed { border-color: var(--danger); }
+
+    .scene-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .scene-title { font-size: 12px; font-weight: 700; }
+    .scene-dur { font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 2px 7px; border-radius: 10px; }
+
+    .scene-preview {
+      height: 150px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-preview video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .scene-progress-bar {
+      position: absolute; bottom: 0; left: 0;
+      height: 3px;
+      background: var(--amber);
+      transition: width 0.5s;
+    }
+
+    .scene-body { padding: 12px 14px; space-y: 6px; }
+    .scene-meta-row { display: flex; align-items: flex-start; gap: 7px; font-size: 11px; color: var(--muted); margin-bottom: 5px; line-height: 1.4; }
+    .scene-meta-row .meta-icon { flex-shrink: 0; }
+    .scene-narration {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 11px;
+      color: #c4b5fd;
+      background: rgba(192,132,252,0.08);
+      border-left: 2px solid var(--accent);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    .scene-actions {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* ═══ CHARACTER GALLERY ═══ */
+    .char-gallery { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .char-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+    .char-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #818cf8); display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 8px; }
+    .char-name { font-size: 11px; font-weight: 700; color: var(--text); }
+    .char-role { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* ═══ VOICE CARDS ═══ */
+    .voice-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 800px) { .voice-columns { grid-template-columns: 1fr; } }
+
+    .voice-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .voice-card.selected { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .voice-card:hover { border-color: rgba(192,132,252,0.3); }
+
+    .voice-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .voice-name { font-size: 13px; font-weight: 700; }
+    .voice-desc { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+
+    /* ═══ WAVEFORM ═══ */
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 28px;
+      margin-bottom: 10px;
+    }
+    .wave-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.3;
+      transition: opacity 0.2s;
+    }
+    .voice-card.playing .wave-bar { opacity: 1; animation: wave var(--d, 0.8s) ease infinite alternate; }
+    @keyframes wave { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+
+    .voice-actions { display: flex; gap: 8px; }
+
+    /* ═══ PROGRESS MODAL ═══ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid rgba(192,132,252,0.3);
+      border-radius: 20px;
+      padding: 28px;
+      width: 580px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      border-radius: 8px;
+      transition: width 0.5s;
+    }
+
+    .progress-label { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+
+    .scene-status-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+    .scene-status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 7px;
+      font-size: 12px;
+    }
+    .scene-status-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+
+    .log-area {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      height: 100px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .log-line { margin-bottom: 2px; }
+    .log-line.info { color: var(--info); }
+    .log-line.success { color: var(--success); }
+    .log-line.error { color: var(--danger); }
+
+    /* ═══ EXPORT SECTION ═══ */
+    .export-section {
+      background: rgba(192,132,252,0.05);
+      border: 1px solid rgba(192,132,252,0.2);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .export-video-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 20px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 9/16;
+      max-height: 400px;
+    }
+
+    .export-video-wrap video { width: 100%; height: 100%; object-fit: contain; }
+
+    .format-group { display: flex; gap: 10px; }
+    .format-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .format-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+    /* ═══ RECENT PROJECTS TABLE ═══ */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .data-table th { padding: 10px 12px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); border-bottom: 1px solid var(--card-border); }
+    .data-table td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* ═══ TOAST ═══ */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+      max-width: 320px;
+    }
+    .toast.success { border-color: rgba(34,197,94,0.4); }
+    .toast.error { border-color: rgba(239,68,68,0.4); }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* ═══ EMPTY STATE ═══ */
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 14px; }
+    .empty-state h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .empty-state p { font-size: 13px; }
+
+    /* ═══ STORYBOARD HEADER ═══ */
+    .storyboard-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .storyboard-title { font-size: 20px; font-weight: 800; }
+    .storyboard-meta { display: flex; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
+    .storyboard-meta-item { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+
+    /* ═══ DIVIDER ═══ */
+    .divider { border: none; border-top: 1px solid var(--card-border); margin: 24px 0; }
+
+    /* ═══ INLINE LOADING ═══ */
+    .loading-row { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; padding: 24px; }
+
+    /* ═══ ANALYSIS LOADING ═══ */
+    .analyze-loading {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+    }
+    .analyze-loading.visible { display: block; }
+
+    .analyze-loading .big-spinner {
+      width: 56px; height: 56px;
+      border: 4px solid rgba(192,132,252,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .analyze-loading .analyze-steps { max-width: 320px; margin: 0 auto; }
+    .analyze-step { font-size: 12px; color: var(--muted); padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+    .analyze-step.active { color: var(--accent); }
+    .analyze-step.done { color: var(--success); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="studio-header">
+    <div class="header-brand">
+      <div class="brand-icon">🎬</div>
+      <div>
+        <div class="brand-title">TAMIL REALISTIC REELS STUDIO</div>
+        <div class="brand-sub">AI-Powered Cinematic Video Generation</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="/" style="font-size:12px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid var(--card-border);border-radius:8px;">← Back to Dashboard</a>
+      <div class="header-balance">
+        <span>💳 Balance:</span>
+        <span class="balance-amount" id="header-balance">$0.00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ NAV TABS ═══════════ -->
+  <nav class="studio-nav">
+    <button class="nav-tab active" onclick="showTab('dashboard')" data-tab="dashboard">
+      <span class="tab-icon">📊</span> Dashboard
+    </button>
+    <button class="nav-tab" onclick="showTab('new-project')" data-tab="new-project">
+      <span class="tab-icon">✨</span> New Project
+    </button>
+    <button class="nav-tab" onclick="showTab('projects')" data-tab="projects">
+      <span class="tab-icon">🎥</span> Projects
+    </button>
+    <button class="nav-tab" onclick="showTab('storyboard')" data-tab="storyboard">
+      <span class="tab-icon">🎞️</span> Storyboard
+    </button>
+    <button class="nav-tab" onclick="showTab('voices')" data-tab="voices">
+      <span class="tab-icon">🎙️</span> Voice Studio
+    </button>
+  </nav>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main class="studio-main">
+
+    <!-- ═══ TAB: DASHBOARD ═══ -->
+    <div id="tab-dashboard" class="tab-panel active">
+      <!-- Stats Row -->
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Projects</div>
+          <div class="stat-value" id="stat-projects">0</div>
+          <div class="stat-sub">Reels campaigns</div>
+          <div class="stat-icon">🎬</div>
+        </div>
+        <div class="stat-card" style="--accent:#38bdf8;--accent-dim:rgba(56,189,248,0.15);">
+          <div class="stat-label">Scenes Generated</div>
+          <div class="stat-value" id="stat-scenes" style="color:#38bdf8;">0</div>
+          <div class="stat-sub">Total AI scenes</div>
+          <div class="stat-icon">🎞️</div>
+        </div>
+        <div class="stat-card" style="--accent:#22c55e;--accent-dim:rgba(34,197,94,0.15);">
+          <div class="stat-label">Videos Created</div>
+          <div class="stat-value" id="stat-videos" style="color:#22c55e;">0</div>
+          <div class="stat-sub">Completed reels</div>
+          <div class="stat-icon">📱</div>
+        </div>
+        <div class="stat-card" style="--accent:#f97316;--accent-dim:rgba(249,115,22,0.15);">
+          <div class="stat-label">Credits Balance</div>
+          <div class="stat-value" id="stat-credits" style="color:#f97316;">$0.00</div>
+          <div class="stat-sub">Inference.sh</div>
+          <div class="stat-icon">💰</div>
+        </div>
+      </div>
+
+      <!-- 2-Column Layout -->
+      <div class="grid-2">
+        <!-- Recent Projects -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Recent Projects</div>
+              <div class="section-sub">Latest Tamil reel projects</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="showTab('projects')">View All →</button>
+          </div>
+          <table class="data-table" id="dash-recent-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Scenes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dash-recent-body">
+              <tr><td colspan="4" class="loading-row"><span class="spinner"></span> Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Generation Queue -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Generation Queue</div>
+              <div class="section-sub">Live status • auto-refreshes</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="loadQueue()">↻ Refresh</button>
+          </div>
+          <div id="dash-queue-list" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="loading-row"><span class="spinner"></span> Loading queue...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: NEW PROJECT ═══ -->
+    <div id="tab-new-project" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-title">New Tamil Realistic Reel</div>
+          <div class="section-sub">Create a cinematic AI-generated Tamil short video</div>
+        </div>
+      </div>
+
+      <div id="new-project-form-wrap">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <!-- Left Column -->
+          <div>
+            <!-- Project Name -->
+            <div class="form-group">
+              <label class="form-label">Project Name</label>
+              <input type="text" id="form-project-name" class="form-input" placeholder="e.g. Village Morning Documentary">
+            </div>
+
+            <!-- Tamil Script -->
+            <div class="form-group">
+              <label class="form-label">Tamil Script / Narration</label>
+              <textarea id="form-tamil-script" class="form-textarea tamil-script"
+                placeholder="இங்கே உங்கள் தமிழ் கதையை உள்ளிடுங்கள்..."></textarea>
+            </div>
+
+            <!-- Target Duration -->
+            <div class="form-group">
+              <label class="form-label">Target Duration</label>
+              <div class="slider-value" id="duration-display">30s</div>
+              <div class="slider-container">
+                <input type="range" class="form-range" id="form-duration" min="15" max="90" value="30"
+                  oninput="document.getElementById('duration-display').textContent = this.value + 's'">
+                <div class="slider-labels"><span>15s</span><span>90s</span></div>
+              </div>
+            </div>
+
+            <!-- Aspect Ratio -->
+            <div class="form-group">
+              <label class="form-label">Aspect Ratio</label>
+              <div class="ratio-group">
+                <button class="ratio-btn active" onclick="selectRatio(this, '9:16')">
+                  <span class="ratio-preview">📱</span>9:16
+                </button>
+                <button class="ratio-btn" onclick="selectRatio(this, '16:9')">
+                  <span class="ratio-preview">🖥️</span>16:9
+                </button>
+                <button class="ratio-btn" onclick="selectRatio(this, '1:1')">
+                  <span class="ratio-preview">⬛</span>1:1
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Visual Style -->
+            <div class="form-group">
+              <label class="form-label">Visual Style</label>
+              <div class="style-grid" id="style-grid">
+                <div class="style-card active" onclick="selectStyle(this, 'documentary')">
+                  <span class="style-icon">🎬</span>
+                  <span class="style-name">Documentary</span>
+                </div>
+                <div class="style-card" onclick="selectStyle(this, 'wildlife')">
+                  <span class="style-icon">🦁</span>
+                  <span class="style-name">Wildlife</span>
+                </div>
+                <div class="style-card" onclick="selectStyle(this, 'village_story')">
+                  <span class="style-icon">🌾</span>
+                  <span class="style-name">Village Story</span>
+                </div>
+                <div class="style-card" onclick="selectStyle(this, 'motivational')">
+                  <span class="style-icon">💪</span>
+                  <span class="style-name">Motivational</span>
+                </div>
+                <div class="style-card" onclick="selectStyle(this, 'historical')">
+                  <span class="style-icon">🏛️</span>
+                  <span class="style-name">Historical</span>
+                </div>
+                <div class="style-card" onclick="selectStyle(this, 'romance')">
+                  <span class="style-icon">💕</span>
+                  <span class="style-name">Romance</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Narrator Gender -->
+            <div class="form-group">
+              <label class="form-label">Narrator Gender</label>
+              <div class="gender-group">
+                <button class="gender-btn active" onclick="selectGender(this, 'male')">
+                  👨 Male
+                </button>
+                <button class="gender-btn" onclick="selectGender(this, 'female')">
+                  👩 Female
+                </button>
+              </div>
+            </div>
+
+            <!-- Narrator Voice -->
+            <div class="form-group">
+              <label class="form-label">Narrator Voice</label>
+              <select id="form-voice" class="form-select">
+                <option value="">Loading voices...</option>
+              </select>
+            </div>
+
+            <!-- Background Music -->
+            <div class="form-group">
+              <label class="form-label">Background Music</label>
+              <select id="form-music" class="form-select">
+                <option value="cinematic">🎼 Cinematic</option>
+                <option value="emotional_piano">🎹 Emotional Piano</option>
+                <option value="thriller">🎵 Thriller</option>
+                <option value="traditional_tamil">🪘 Traditional Tamil</option>
+                <option value="nature_documentary">🌿 Nature Documentary</option>
+              </select>
+            </div>
+
+            <!-- Subtitles -->
+            <div class="form-group">
+              <label class="form-label">Subtitles</label>
+              <div class="toggle-wrap">
+                <label class="toggle">
+                  <input type="checkbox" id="form-subtitles" checked>
+                  <div class="toggle-track"></div>
+                </label>
+                <span style="font-size:12px;color:var(--muted);">Burn Tamil subtitles into video</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="analyze-btn-wrap">
+          <button class="btn btn-primary btn-lg" id="btn-analyze" onclick="createProject()">
+            🎬 Analyze Script &amp; Generate Storyboard
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Loading State -->
+      <div class="analyze-loading" id="analyze-loading">
+        <div class="big-spinner"></div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px;">Analyzing Your Script...</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:24px;">Our AI is building your cinematic storyboard</div>
+        <div class="analyze-steps">
+          <div class="analyze-step active" id="step-1">⏳ Creating project...</div>
+          <div class="analyze-step" id="step-2">⏳ Analyzing Tamil script with AI...</div>
+          <div class="analyze-step" id="step-3">⏳ Detecting characters & locations...</div>
+          <div class="analyze-step" id="step-4">⏳ Building scene storyboard...</div>
+          <div class="analyze-step" id="step-5">⏳ Assigning voices & camera angles...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: PROJECTS ═══ -->
+    <div id="tab-projects" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Your Projects</div>
+          <div class="section-sub" id="projects-count">Loading...</div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ghost btn-sm" onclick="loadProjects()">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" onclick="showTab('new-project')">+ New Project</button>
+        </div>
+      </div>
+      <div id="projects-grid" class="grid-auto">
+        <div class="loading-row"><span class="spinner"></span> Loading projects...</div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: STORYBOARD ═══ -->
+    <div id="tab-storyboard" class="tab-panel">
+      <div id="storyboard-empty" class="empty-state">
+        <div class="empty-icon">🎞️</div>
+        <h3>No Project Selected</h3>
+        <p>Create a new project or open an existing one to view its storyboard.</p>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="showTab('new-project')">+ New Project</button>
+        </div>
+      </div>
+
+      <div id="storyboard-content" style="display:none;">
+        <!-- Project Header -->
+        <div class="storyboard-header">
+          <div>
+            <div class="storyboard-title" id="sb-project-name">Project Name</div>
+            <div class="storyboard-meta">
+              <span class="storyboard-meta-item" id="sb-status-wrap">
+                <span class="badge badge-draft" id="sb-status">draft</span>
+              </span>
+              <span class="storyboard-meta-item">📏 <span id="sb-duration">0</span>s total</span>
+              <span class="storyboard-meta-item">🎬 <span id="sb-scene-count">0</span> scenes</span>
+              <span class="storyboard-meta-item">📐 <span id="sb-ratio">9:16</span></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="pollStatus(currentProjectId)">↻ Refresh</button>
+            <button class="btn btn-primary" id="btn-generate-all" onclick="generateAll(currentProjectId)">
+              🚀 Generate All Scenes
+            </button>
+          </div>
+        </div>
+
+        <!-- Character Gallery -->
+        <div id="char-gallery-wrap" style="margin-bottom:20px;">
+          <div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Characters</div>
+          <div class="char-gallery" id="char-gallery"></div>
+        </div>
+
+        <!-- Animal Gallery -->
+        <div id="animal-gallery-wrap" style="margin-bottom:20px;display:none;">
+          <div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Animals &amp; Creatures</div>
+          <div class="char-gallery" id="animal-gallery"></div>
+        </div>
+
+        <!-- Scene Cards -->
+        <div class="scene-grid" id="scene-grid"></div>
+
+        <!-- Export Section -->
+        <div id="export-section" style="display:none;margin-top:32px;">
+          <hr class="divider">
+          <div class="export-section">
+            <div style="font-size:18px;font-weight:700;margin-bottom:4px;">💾 Export Final Reel</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:20px;">Download your completed Tamil cinematic reel</div>
+            <div class="grid-2">
+              <div>
+                <div class="export-video-wrap">
+                  <video id="export-video" controls>Your browser does not support video.</video>
+                </div>
+              </div>
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Export Format</label>
+                  <div class="format-group">
+                    <button class="format-btn active" onclick="selectFormat(this,'9:16')">MP4 9:16</button>
+                    <button class="format-btn" onclick="selectFormat(this,'16:9')">MP4 16:9</button>
+                    <button class="format-btn" onclick="selectFormat(this,'1:1')">MP4 1:1</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Resolution</label>
+                  <div class="format-group">
+                    <button class="format-btn active" onclick="selectRes(this,'1080p')">1080p</button>
+                    <button class="format-btn" onclick="selectRes(this,'720p')">720p</button>
+                  </div>
+                </div>
+                <div style="margin-top:24px;">
+                  <button class="btn btn-primary btn-lg" style="width:100%;" onclick="exportProject(currentProjectId)">
+                    💾 Export Final Reel
+                  </button>
+                  <div id="export-download-link" style="margin-top:14px;display:none;">
+                    <a id="export-dl-a" href="#" download style="color:var(--accent);font-size:13px;">
+                      ⬇️ Download Video
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: VOICE STUDIO ═══ -->
+    <div id="tab-voices" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Voice Studio</div>
+          <div class="section-sub">20 Tamil voice profiles — preview &amp; select your narrator</div>
+        </div>
+      </div>
+
+      <div class="voice-columns">
+        <!-- Male Voices -->
+        <div>
+          <div class="voice-section-title">👨 Male Voices <span style="font-size:11px;color:var(--muted);font-weight:400;">(10)</span></div>
+          <div id="male-voices-list">
+            <div class="loading-row"><span class="spinner"></span></div>
+          </div>
+        </div>
+        <!-- Female Voices -->
+        <div>
+          <div class="voice-section-title">👩 Female Voices <span style="font-size:11px;color:var(--muted);font-weight:400;">(10)</span></div>
+          <div id="female-voices-list">
+            <div class="loading-row"><span class="spinner"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- end main -->
+
+  <!-- ═══════════ PROGRESS MODAL ═══════════ -->
+  <div class="modal-overlay" id="progress-modal">
+    <div class="modal-box">
+      <div class="modal-title">🚀 Generating Scenes</div>
+      <div class="modal-sub" id="modal-current-scene">Initializing generation pipeline...</div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="modal-progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="modal-progress-label">0% complete</div>
+
+      <div class="scene-status-list" id="modal-scene-statuses"></div>
+
+      <div class="log-area" id="modal-log"></div>
+
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-ghost btn-sm" onclick="closeProgressModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOAST CONTAINER ═══════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══════════ JAVASCRIPT ═══════════ -->
+  <script>
+    // ─── STATE ───────────────────────────────────────────
+    let currentProjectId = null;
+    let pollInterval = null;
+    let selectedAspectRatio = '9:16';
+    let selectedVisualStyle = 'documentary';
+    let selectedGender = 'male';
+    let selectedExportFormat = '9:16';
+    let selectedResolution = '1080p';
+    let selectedDefaultVoice = null;
+    let allVoices = [];
+
+    // ─── TAB ROUTING ─────────────────────────────────────
+    function showTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById('tab-' + name);
+      if (panel) panel.classList.add('active');
+
+      const btn = document.querySelector(`.nav-tab[data-tab="${name}"]`);
+      if (btn) btn.classList.add('active');
+
+      // Lazy-load data on tab switch
+      if (name === 'dashboard') { loadDashboard(); }
+      if (name === 'projects')  { loadProjects(); }
+      if (name === 'voices')    { loadVoiceStudio(); }
+      if (name === 'new-project') { loadVoicesForForm(); }
+    }
+
+    // ─── DASHBOARD ───────────────────────────────────────
+    async function loadDashboard() {
+      try {
+        const res = await fetch('/api/studio/projects');
+        const projects = await res.json();
+        const list = Array.isArray(projects) ? projects : (projects.projects || []);
+
+        // Stats
+        const total = list.length;
+        const done = list.filter(p => p.status === 'ready' || p.status === 'published').length;
+        const totalScenes = list.reduce((acc, p) => acc + (p.scene_count || 0), 0);
+        document.getElementById('stat-projects').textContent = total;
+        document.getElementById('stat-scenes').textContent = totalScenes;
+        document.getElementById('stat-videos').textContent = done;
+
+        // Recent table
+        const tbody = document.getElementById('dash-recent-body');
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">No projects yet</td></tr>';
+        } else {
+          tbody.innerHTML = list.slice(0, 6).map(p => `
+            <tr>
+              <td style="font-weight:600;">${escHtml(p.name || p.title || 'Untitled')}</td>
+              <td><span class="badge badge-${p.status || 'draft'}">${p.status || 'draft'}</span></td>
+              <td>${p.scene_count || 0}</td>
+              <td><button class="btn btn-ghost btn-xs" onclick="openProject('${p.id}')">Open</button></td>
+            </tr>
+          `).join('');
+        }
+      } catch(e) {
+        console.error('Dashboard error:', e);
+      }
+
+      loadQueue();
+      loadBalance();
+    }
+
+    async function loadQueue() {
+      try {
+        const res = await fetch('/api/studio/projects');
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.projects || []);
+        const generating = list.filter(p => p.status === 'generating');
+
+        const queueDiv = document.getElementById('dash-queue-list');
+        if (generating.length === 0) {
+          queueDiv.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px;">No active generation jobs</div>';
+        } else {
+          queueDiv.innerHTML = generating.map(p => `
+            <div class="queue-item">
+              <span style="font-weight:600;">${escHtml(p.name || 'Untitled')}</span>
+              <span class="badge badge-generating">⏳ Generating</span>
+            </div>
+          `).join('');
+        }
+      } catch(e) {}
+    }
+
+    async function loadBalance() {
+      try {
+        const res = await fetch('/api/studio/balance');
+        if (res.ok) {
+          const d = await res.json();
+          const bal = d.balance || d.total || '$0.00';
+          document.getElementById('header-balance').textContent = bal;
+          document.getElementById('stat-credits').textContent = bal;
+        }
+      } catch(e) {}
+    }
+
+    // ─── CREATE PROJECT ──────────────────────────────────
+    async function createProject() {
+      const name   = document.getElementById('form-project-name').value.trim();
+      const script = document.getElementById('form-tamil-script').value.trim();
+      const duration = parseInt(document.getElementById('form-duration').value);
+      const voiceId  = document.getElementById('form-voice').value;
+      const music    = document.getElementById('form-music').value;
+      const subtitles = document.getElementById('form-subtitles').checked;
+
+      if (!name) return toast('Please enter a project name', 'error');
+      if (!script) return toast('Please enter a Tamil script', 'error');
+
+      // Switch to loading state
+      document.getElementById('new-project-form-wrap').style.display = 'none';
+      const loading = document.getElementById('analyze-loading');
+      loading.classList.add('visible');
+
+      const steps = [
+        { el: 'step-1', label: '✅ Project created!', delay: 800 },
+        { el: 'step-2', label: '✅ Script analyzed!', delay: 2000 },
+        { el: 'step-3', label: '✅ Characters detected!', delay: 3200 },
+        { el: 'step-4', label: '✅ Storyboard built!', delay: 4800 },
+        { el: 'step-5', label: '✅ Voices &amp; cameras assigned!', delay: 5500 },
+      ];
+
+      // Animate steps
+      steps.forEach((s, i) => {
+        setTimeout(() => {
+          document.getElementById(s.el).className = 'analyze-step active';
+          if (i > 0) {
+            const prev = steps[i-1].el;
+            document.getElementById(prev).className = 'analyze-step done';
+            document.getElementById(prev).innerHTML = steps[i-1].label;
+          }
+        }, s.delay);
+      });
+
+      try {
+        // Step 1: Create project
+        const createRes = await fetch('/api/studio/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            tamil_script: script,
+            target_duration: duration,
+            aspect_ratio: selectedAspectRatio,
+            visual_style: selectedVisualStyle,
+            narrator_gender: selectedGender,
+            narrator_voice_id: voiceId,
+            background_music: music,
+            subtitles,
+          })
+        });
+        const project = await createRes.json();
+        currentProjectId = project.id || project.project_id;
+
+        // Step 2: Analyze script
+        await fetch(`/api/studio/projects/${currentProjectId}/analyze`, { method: 'POST' });
+
+        // Reset form after success
+        setTimeout(() => {
+          loading.classList.remove('visible');
+          document.getElementById('new-project-form-wrap').style.display = '';
+
+          // Reset step labels
+          steps.forEach((s, i) => {
+            document.getElementById(s.el).className = 'analyze-step';
+            document.getElementById(s.el).textContent = ['⏳ Creating project...','⏳ Analyzing Tamil script with AI...','⏳ Detecting characters & locations...','⏳ Building scene storyboard...','⏳ Assigning voices & camera angles...'][i];
+          });
+
+          toast('Storyboard created! Opening project...', 'success');
+          openProject(currentProjectId);
+        }, 6000);
+
+      } catch(e) {
+        loading.classList.remove('visible');
+        document.getElementById('new-project-form-wrap').style.display = '';
+        toast('Error creating project: ' + e.message, 'error');
+        console.error(e);
+      }
+    }
+
+    // ─── LOAD PROJECTS ───────────────────────────────────
+    async function loadProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = '<div class="loading-row"><span class="spinner"></span> Loading projects...</div>';
+      try {
+        const res = await fetch('/api/studio/projects');
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.projects || []);
+
+        document.getElementById('projects-count').textContent = `${list.length} project${list.length !== 1 ? 's' : ''}`;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <div class="empty-icon">🎬</div>
+              <h3>No Projects Yet</h3>
+              <p>Create your first Tamil cinematic reel project to get started.</p>
+              <div style="margin-top:16px;">
+                <button class="btn btn-primary" onclick="showTab('new-project')">✨ New Project</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => `
+          <div class="project-card" id="project-card-${p.id}">
+            <div class="project-thumb" style="background:linear-gradient(135deg,${randomGradient(p.id)});">
+              ${p.video_url ? `<video src="${p.video_url}" muted></video>` : gradientEmoji(p.visual_style)}
+            </div>
+            <div class="project-info">
+              <div class="project-name">${escHtml(p.name || p.title || 'Untitled')}</div>
+              <div class="project-meta">
+                <span class="badge badge-${p.status || 'draft'}">${p.status || 'draft'}</span>
+                <span style="font-size:11px;color:var(--muted);">🎬 ${p.scene_count || 0} scenes</span>
+                ${p.target_duration ? `<span style="font-size:11px;color:var(--muted);">⏱ ${p.target_duration}s</span>` : ''}
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-ghost btn-xs" onclick="openProject('${p.id}')">📂 Open</button>
+                <button class="btn btn-xs" style="background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.3);" onclick="exportProject('${p.id}')">💾 Export</button>
+                <button class="btn btn-danger btn-xs" onclick="deleteProject('${p.id}')">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch(e) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <div class="empty-icon">⚠️</div>
+          <h3>Failed to load projects</h3>
+          <p>${e.message}</p>
+        </div>`;
+      }
+    }
+
+    // ─── OPEN PROJECT (STORYBOARD) ───────────────────────
+    async function openProject(id) {
+      currentProjectId = id;
+      showTab('storyboard');
+      document.getElementById('storyboard-empty').style.display = 'none';
+      document.getElementById('storyboard-content').style.display = '';
+
+      // Reset
+      document.getElementById('scene-grid').innerHTML = '<div class="loading-row"><span class="spinner"></span> Loading storyboard...</div>';
+      document.getElementById('char-gallery').innerHTML = '';
+      document.getElementById('animal-gallery').innerHTML = '';
+
+      await pollStatus(id);
+    }
+
+    // ─── POLL STATUS ─────────────────────────────────────
+    async function pollStatus(id) {
+      if (!id) return;
+      try {
+        const res = await fetch(`/api/studio/projects/${id}/status`);
+        if (!res.ok) throw new Error(res.statusText);
+        const data = await res.json();
+        renderStoryboard(data);
+      } catch(e) {
+        console.error('pollStatus error:', e);
+      }
+    }
+
+    function renderStoryboard(data) {
+      const p = data.project || data;
+
+      document.getElementById('sb-project-name').textContent = p.name || p.title || 'Untitled';
+      document.getElementById('sb-status').textContent = p.status || 'draft';
+      document.getElementById('sb-status').className = `badge badge-${p.status || 'draft'}`;
+      document.getElementById('sb-duration').textContent = p.total_duration || p.target_duration || 0;
+      document.getElementById('sb-ratio').textContent = p.aspect_ratio || '9:16';
+
+      const scenes = data.scenes || p.scenes || [];
+      document.getElementById('sb-scene-count').textContent = scenes.length;
+
+      // Characters
+      const chars = data.characters || p.characters || [];
+      const charGallery = document.getElementById('char-gallery');
+      charGallery.innerHTML = chars.length === 0
+        ? '<div style="color:var(--muted);font-size:12px;padding:12px;">No characters detected yet</div>'
+        : chars.map(c => `
+          <div class="char-card">
+            <div class="char-avatar">${c.gender === 'female' ? '👩' : '👨'}</div>
+            <div class="char-name">${escHtml(c.name || 'Character')}</div>
+            <div class="char-role">${c.gender || 'unknown'}</div>
+            ${c.voice ? `<div style="margin-top:5px;"><span class="badge badge-draft" style="font-size:9px;">${escHtml(c.voice)}</span></div>` : ''}
+          </div>
+        `).join('');
+
+      // Animals
+      const animals = data.animals || p.animals || [];
+      const animalGalleryWrap = document.getElementById('animal-gallery-wrap');
+      if (animals.length > 0) {
+        animalGalleryWrap.style.display = '';
+        document.getElementById('animal-gallery').innerHTML = animals.map(a => `
+          <div class="char-card">
+            <div class="char-avatar">🦁</div>
+            <div class="char-name">${escHtml(a.species || a.name || 'Animal')}</div>
+            <div class="char-role">${a.role || ''}</div>
+          </div>
+        `).join('');
+      } else {
+        animalGalleryWrap.style.display = 'none';
+      }
+
+      // Scene cards
+      const grid = document.getElementById('scene-grid');
+      if (scenes.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div class="empty-icon">🎞️</div>
+            <h3>No Scenes Yet</h3>
+            <p>Scenes will appear here after script analysis completes.</p>
+          </div>`;
+      } else {
+        grid.innerHTML = scenes.map((s, i) => renderSceneCard(s, i)).join('');
+      }
+
+      // Export section
+      if (p.status === 'ready' || p.status === 'published') {
+        document.getElementById('export-section').style.display = '';
+        if (p.video_url) {
+          document.getElementById('export-video').src = p.video_url;
+        }
+      }
+
+      // Update progress modal if open
+      updateProgressModal(scenes);
+    }
+
+    function renderSceneCard(s, i) {
+      const idx = String(i + 1).padStart(2, '0');
+      const status = s.status || 'pending';
+      const statusIcon = { pending:'○', generating:'⏳', done:'✅', failed:'❌' }[status] || '○';
+
+      return `
+        <div class="scene-card ${status}" id="scene-card-${s.id || i}">
+          <div class="scene-header">
+            <span class="scene-title">Scene ${idx}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${s.duration ? `<span class="scene-dur">${s.duration}s</span>` : ''}
+              <span class="badge badge-${status}">${statusIcon} ${status}</span>
+            </div>
+          </div>
+          <div class="scene-preview">
+            ${s.video_url
+              ? `<video src="${escHtml(s.video_url)}" muted loop playsinline></video>`
+              : `<span style="font-size:36px;">${sceneEmoji(s.visual_style || s.style)}</span>`
+            }
+            ${status === 'generating' ? '<div class="scene-progress-bar" style="width:60%;animation:slideIn 2s ease infinite alternate;"></div>' : ''}
+          </div>
+          <div class="scene-body">
+            ${s.location ? `<div class="scene-meta-row"><span class="meta-icon">📍</span>${escHtml(s.location)}</div>` : ''}
+            ${s.action ? `<div class="scene-meta-row"><span class="meta-icon">🎭</span>${escHtml(s.action)}</div>` : ''}
+            ${s.camera ? `<div class="scene-meta-row"><span class="meta-icon">🎥</span>${escHtml(s.camera)}</div>` : ''}
+            ${s.narration_tamil ? `<div class="scene-narration">🎙️ "${escHtml(s.narration_tamil.substring(0,80))}${s.narration_tamil.length > 80 ? '...' : ''}"</div>` : ''}
+          </div>
+          <div class="scene-actions">
+            <button class="btn btn-ghost btn-xs" onclick="generateSingleScene('${currentProjectId}','${s.id || i}')">▶ Generate</button>
+            <button class="btn btn-ghost btn-xs" onclick="regenerateScene('${currentProjectId}','${s.id || i}')">↻ Regen</button>
+            <button class="btn btn-ghost btn-xs" title="Edit scene">✏️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ─── GENERATE ALL ────────────────────────────────────
+    async function generateAll(projectId) {
+      if (!projectId) return toast('No project selected', 'error');
+      openProgressModal();
+      appendLog('Starting generation pipeline...');
+
+      try {
+        const res = await fetch(`/api/studio/projects/${projectId}/generate`, { method: 'POST' });
+        const d = await res.json();
+        appendLog('Generation job started. Polling status...', 'info');
+
+        // Start polling
+        clearInterval(pollInterval);
+        pollInterval = setInterval(async () => {
+          const statusRes = await fetch(`/api/studio/projects/${projectId}/status`);
+          if (!statusRes.ok) return;
+          const data = await statusRes.json();
+          renderStoryboard(data);
+
+          const scenes = data.scenes || (data.project && data.project.scenes) || [];
+          const doneCount = scenes.filter(s => s.status === 'done' || s.status === 'ready').length;
+          const failCount = scenes.filter(s => s.status === 'failed').length;
+
+          if (doneCount + failCount === scenes.length && scenes.length > 0) {
+            clearInterval(pollInterval);
+            appendLog(`Complete! ${doneCount} done, ${failCount} failed.`, doneCount > 0 ? 'success' : 'error');
+          }
+        }, 3000);
+
+      } catch(e) {
+        appendLog('Error: ' + e.message, 'error');
+        toast('Generation failed: ' + e.message, 'error');
+      }
+    }
+
+    async function generateSingleScene(projectId, sceneId) {
+      toast('Generating scene...', 'info');
+      try {
+        await fetch(`/api/studio/projects/${projectId}/scenes/${sceneId}/generate`, { method: 'POST' });
+        setTimeout(() => pollStatus(projectId), 2000);
+      } catch(e) { toast('Error: ' + e.message, 'error'); }
+    }
+
+    // ─── REGENERATE SCENE ────────────────────────────────
+    async function regenerateScene(projectId, sceneId) {
+      toast('Regenerating scene...', 'info');
+      try {
+        await fetch(`/api/studio/projects/${projectId}/scenes/${sceneId}/regenerate`, { method: 'POST' });
+        setTimeout(() => pollStatus(projectId), 2000);
+      } catch(e) { toast('Error: ' + e.message, 'error'); }
+    }
+
+    // ─── PROGRESS MODAL ──────────────────────────────────
+    function openProgressModal() {
+      document.getElementById('progress-modal').style.display = 'flex';
+    }
+    function closeProgressModal() {
+      document.getElementById('progress-modal').style.display = 'none';
+    }
+
+    function updateProgressModal(scenes) {
+      const total = scenes.length;
+      if (!total) return;
+      const done = scenes.filter(s => s.status === 'done' || s.status === 'ready').length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('modal-progress-bar').style.width = pct + '%';
+      document.getElementById('modal-progress-label').textContent = `${pct}% complete (${done}/${total} scenes)`;
+
+      const generating = scenes.find(s => s.status === 'generating');
+      if (generating) {
+        const idx = scenes.indexOf(generating) + 1;
+        document.getElementById('modal-current-scene').textContent = `Generating Scene ${idx} of ${total}...`;
+      }
+
+      const statusList = document.getElementById('modal-scene-statuses');
+      statusList.innerHTML = scenes.map((s, i) => {
+        const icon = { pending:'○', generating:'⏳', done:'✅', failed:'❌' }[s.status] || '○';
+        return `
+          <div class="scene-status-row">
+            <span class="scene-status-icon">${icon}</span>
+            <span>Scene ${String(i+1).padStart(2,'0')} ${s.location ? '— ' + s.location : ''}</span>
+            <span class="badge badge-${s.status || 'pending'}" style="margin-left:auto;">${s.status || 'pending'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function appendLog(msg, type='') {
+      const log = document.getElementById('modal-log');
+      const line = document.createElement('div');
+      line.className = 'log-line ' + type;
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // ─── VOICES ──────────────────────────────────────────
+    async function loadVoiceStudio() {
+      if (allVoices.length > 0) return renderVoiceStudio(); // cached
+      try {
+        const res = await fetch('/api/studio/voices');
+        const data = await res.json();
+        allVoices = Array.isArray(data) ? data : (data.voices || builtinVoices());
+      } catch(e) {
+        allVoices = builtinVoices();
+      }
+      renderVoiceStudio();
+    }
+
+    function renderVoiceStudio() {
+      const males = allVoices.filter(v => v.gender === 'male');
+      const females = allVoices.filter(v => v.gender === 'female');
+      document.getElementById('male-voices-list').innerHTML = males.map(v => voiceCardHtml(v)).join('');
+      document.getElementById('female-voices-list').innerHTML = females.map(v => voiceCardHtml(v)).join('');
+    }
+
+    function voiceCardHtml(v) {
+      const bars = Array.from({length: 12}, (_, i) => {
+        const h = 8 + Math.random() * 20;
+        const d = (0.5 + Math.random() * 0.8).toFixed(2);
+        return `<div class="wave-bar" style="height:${h}px;--d:${d}s;animation-delay:${(i*0.08).toFixed(2)}s;"></div>`;
+      }).join('');
+
+      const isSelected = selectedDefaultVoice === v.id;
+      return `
+        <div class="voice-card${isSelected ? ' selected' : ''}" id="vcard-${v.id}">
+          <div class="voice-top">
+            <span class="voice-name">${escHtml(v.name)}</span>
+            ${isSelected ? '<span class="badge badge-ready">✓ Selected</span>' : ''}
+          </div>
+          <div class="voice-desc">${escHtml(v.description || v.style || '')}</div>
+          <div class="waveform" id="waveform-${v.id}">${bars}</div>
+          <div class="voice-actions">
+            <button class="btn btn-ghost btn-xs" onclick="previewVoice('${v.id}')">▶ Preview</button>
+            <button class="btn btn-primary btn-xs" onclick="selectDefaultVoice('${v.id}')">Select</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function previewVoice(voiceId) {
+      // Animate waveform
+      const card = document.getElementById('vcard-' + voiceId);
+      if (card) card.classList.toggle('playing');
+
+      try {
+        const res = await fetch(`/api/studio/voices/${voiceId}/preview`);
+        if (res.ok) {
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          audio.play();
+          audio.onended = () => { if (card) card.classList.remove('playing'); };
+        }
+      } catch(e) {
+        console.error('preview error', e);
+        // Keep animation for 2s even if no audio
+        setTimeout(() => { if (card) card.classList.remove('playing'); }, 2000);
+      }
+    }
+
+    function selectDefaultVoice(id) {
+      selectedDefaultVoice = id;
+      document.getElementById('form-voice').value = id;
+      renderVoiceStudio();
+      toast('Voice selected as default narrator', 'success');
+    }
+
+    async function loadVoicesForForm() {
+      await loadVoiceStudio();
+      const sel = document.getElementById('form-voice');
+      sel.innerHTML = allVoices.map(v =>
+        `<option value="${v.id}">${v.gender === 'male' ? '👨' : '👩'} ${escHtml(v.name)} — ${escHtml(v.description || v.style || '')}</option>`
+      ).join('');
+    }
+
+    // ─── EXPORT ──────────────────────────────────────────
+    async function exportProject(projectId) {
+      toast('Preparing export...', 'info');
+      try {
+        const res = await fetch(`/api/studio/projects/${projectId}/export`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ format: selectedExportFormat, resolution: selectedResolution })
+        });
+        const d = await res.json();
+        const link = d.download_url || d.video_url;
+        if (link) {
+          document.getElementById('export-download-link').style.display = '';
+          document.getElementById('export-dl-a').href = link;
+          document.getElementById('export-dl-a').download = `${projectId}_${selectedResolution}.mp4`;
+          toast('Export ready! Click download link.', 'success');
+        } else {
+          toast('Export initiated. Check back soon.', 'success');
+        }
+      } catch(e) {
+        toast('Export failed: ' + e.message, 'error');
+      }
+    }
+
+    async function deleteProject(id) {
+      if (!confirm('Delete this project permanently?')) return;
+      try {
+        await fetch(`/api/studio/projects/${id}`, { method: 'DELETE' });
+        toast('Project deleted', 'success');
+        loadProjects();
+      } catch(e) { toast('Delete failed: ' + e.message, 'error'); }
+    }
+
+    // ─── FORM HELPERS ────────────────────────────────────
+    function selectRatio(btn, value) {
+      selectedAspectRatio = value;
+      document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectStyle(card, value) {
+      selectedVisualStyle = value;
+      document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    }
+
+    function selectGender(btn, value) {
+      selectedGender = value;
+      document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Filter voice dropdown
+      const sel = document.getElementById('form-voice');
+      if (sel && allVoices.length > 0) {
+        const filtered = allVoices.filter(v => v.gender === value);
+        sel.innerHTML = filtered.map(v =>
+          `<option value="${v.id}">${escHtml(v.name)} — ${escHtml(v.description || v.style || '')}</option>`
+        ).join('');
+      }
+    }
+
+    function selectFormat(btn, value) {
+      selectedExportFormat = value;
+      document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectRes(btn, value) {
+      selectedResolution = value;
+      btn.closest('.format-group').querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ─── TOAST ───────────────────────────────────────────
+    function toast(msg, type = 'info') {
+      const icon = { success: '✅', error: '❌', info: 'ℹ️' }[type] || 'ℹ️';
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `<span>${icon}</span><span>${escHtml(msg)}</span>`;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    // ─── UTILS ───────────────────────────────────────────
+    function escHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function randomGradient(seed) {
+      const colors = [
+        '#1a1a2e, #16213e', '#0d1117, #1a0a2e', '#0f2027, #203a43',
+        '#2d1b69, #0a0a0f', '#1e3a2f, #0a0a0f', '#3d1515, #0a0a0f',
+      ];
+      const hash = (seed || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      return colors[hash % colors.length];
+    }
+
+    function gradientEmoji(style) {
+      const map = { documentary:'🎬', wildlife:'🦁', village_story:'🌾', motivational:'💪', historical:'🏛️', romance:'💕' };
+      return map[style] || '🎥';
+    }
+
+    function sceneEmoji(style) {
+      return gradientEmoji(style);
+    }
+
+    // ─── BUILT-IN VOICES (fallback) ───────────────────────
+    function builtinVoices() {
+      return [
+        { id: 'male_deep_cinematic', name: 'Deep Cinematic', gender: 'male', description: 'Rich documentary narrator voice', style: 'cinematic' },
+        { id: 'male_elder_village', name: 'Elder Village', gender: 'male', description: 'Warm elder storyteller', style: 'village' },
+        { id: 'male_young_energetic', name: 'Young Energetic', gender: 'male', description: 'Upbeat young male voice', style: 'energetic' },
+        { id: 'male_suspense', name: 'Thriller Suspense', gender: 'male', description: 'Dark thriller narrator', style: 'suspense' },
+        { id: 'male_motivational', name: 'Motivational', gender: 'male', description: 'Powerful motivational speaker', style: 'motivational' },
+        { id: 'male_news_anchor', name: 'News Anchor', gender: 'male', description: 'Professional broadcast voice', style: 'professional' },
+        { id: 'male_epic', name: 'Epic Baritone', gender: 'male', description: 'Deep epic storyteller', style: 'epic' },
+        { id: 'male_soft', name: 'Soft Narrator', gender: 'male', description: 'Calm and soothing male voice', style: 'soft' },
+        { id: 'male_drama', name: 'Drama King', gender: 'male', description: 'Dramatic intense delivery', style: 'dramatic' },
+        { id: 'male_nature', name: 'Nature Doc', gender: 'male', description: 'Nature documentary style', style: 'nature' },
+        { id: 'female_soft_gentle', name: 'Soft Gentle', gender: 'female', description: 'Warm and caring narrator', style: 'gentle' },
+        { id: 'female_young', name: 'Young Vibrant', gender: 'female', description: 'Bright youthful female voice', style: 'young' },
+        { id: 'female_elder', name: 'Elder Grace', gender: 'female', description: 'Wise elder female voice', style: 'elder' },
+        { id: 'female_energetic', name: 'Energetic', gender: 'female', description: 'High-energy upbeat voice', style: 'energetic' },
+        { id: 'female_emotional', name: 'Emotional', gender: 'female', description: 'Deeply emotional storyteller', style: 'emotional' },
+        { id: 'female_motivational', name: 'Motivational', gender: 'female', description: 'Inspiring female speaker', style: 'motivational' },
+        { id: 'female_nature', name: 'Nature Whisper', gender: 'female', description: 'Soft nature documentary voice', style: 'nature' },
+        { id: 'female_drama', name: 'Drama Queen', gender: 'female', description: 'Intense dramatic delivery', style: 'dramatic' },
+        { id: 'female_anchor', name: 'News Anchor', gender: 'female', description: 'Professional broadcast voice', style: 'professional' },
+        { id: 'female_village', name: 'Village Story', gender: 'female', description: 'Warm village storyteller', style: 'village' },
+      ];
+    }
+
+    // ─── INIT ─────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDashboard();
+      // Auto-refresh queue every 10s
+      setInterval(loadQueue, 10000);
+      // Load voices cache
+      loadVoiceStudio();
+    });
+  </script>
+
+</body>
+</html>

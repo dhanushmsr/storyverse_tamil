@@ -36,3 +36,4 @@ async def test_visual_agent_motion_video_generation():
     assert len(clips) == 1
     assert clips[0].exists()
     assert clips[0].stat().st_size > 10000
+

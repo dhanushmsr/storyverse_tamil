@@ -371,3 +371,74 @@ class ContentApprovalHistory(Base):
     actor = Column(String(100), default="admin")
     created_at = Column(DateTime, default=datetime.utcnow)
 
+
+# ---------------------------------------------------------------------------
+# Tamil Realistic Reels Studio models
+# ---------------------------------------------------------------------------
+
+class ReelsProject(Base):
+    __tablename__ = "reels_projects"
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255), nullable=False)
+    tamil_script = Column(Text, nullable=True)
+    storyboard_json = Column(JSON, nullable=True)   # Full analyzed storyboard
+    status = Column(String(50), default="draft")    # draft/generating/ready/published
+    total_scenes = Column(Integer, default=0)
+    target_duration = Column(Float, default=30.0)
+    aspect_ratio = Column(String(20), default="9:16")
+    narrator_gender = Column(String(10), default="male")
+    narrator_voice_id = Column(String(100), default="male_deep_cinematic")
+    visual_style = Column(String(100), default="documentary")
+    final_video_path = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    characters = relationship("ProjectCharacter", back_populates="project", cascade="all, delete-orphan")
+    scenes = relationship("ProjectScene", back_populates="project", cascade="all, delete-orphan")
+
+
+class ProjectCharacter(Base):
+    __tablename__ = "project_characters"
+    id = Column(Integer, primary_key=True)
+    project_id = Column(Integer, ForeignKey("reels_projects.id"))
+    character_id = Column(String(50))               # e.g. "char_1"
+    name_tamil = Column(String(200))
+    name_en = Column(String(200))
+    gender = Column(String(10))
+    age_group = Column(String(20))
+    appearance = Column(Text)
+    clothing = Column(Text)
+    face_reference_path = Column(Text, nullable=True)   # uploaded portrait photo
+    voice_id = Column(String(100))
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    project = relationship("ReelsProject", back_populates="characters")
+
+
+class ProjectScene(Base):
+    __tablename__ = "project_scenes"
+    id = Column(Integer, primary_key=True)
+    project_id = Column(Integer, ForeignKey("reels_projects.id"))
+    scene_id = Column(String(50))
+    scene_number = Column(Integer)
+    narration_tamil = Column(Text)
+    duration_seconds = Column(Float, default=5.0)
+    location = Column(String(255))
+    action = Column(Text)
+    emotion = Column(String(100))
+    camera = Column(String(255))
+    video_prompt_en = Column(Text)
+    ambient_sound = Column(String(255))
+    has_human = Column(Boolean, default=False)
+    has_animal = Column(Boolean, default=False)
+    video_clip_path = Column(Text, nullable=True)
+    audio_clip_path = Column(Text, nullable=True)
+    thumbnail_path = Column(Text, nullable=True)
+    generation_status = Column(String(50), default="pending")   # pending/generating/done/failed
+    generation_provider = Column(String(100), nullable=True)
+    generation_error = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    project = relationship("ReelsProject", back_populates="scenes")
+
