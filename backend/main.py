@@ -67,6 +67,14 @@ async def serve_dashboard():
         return HTMLResponse(content=index_file.read_text(encoding="utf-8"))
     return HTMLResponse("<h1>Tamil StoryVerse AI Dashboard</h1><p>Frontend template initializing...</p>")
 
+# Serve Tamil Realistic Reels Studio Dashboard
+@app.get("/studio", response_class=HTMLResponse)
+async def serve_studio():
+    studio_file = Path("frontend/templates/studio.html")
+    if studio_file.exists():
+        return HTMLResponse(content=studio_file.read_text(encoding="utf-8"))
+    return HTMLResponse("<h1>Tamil Realistic Reels Studio</h1><p>Studio template initializing...</p>")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("backend.main:app", host=settings.HOST, port=settings.PORT, reload=True)
