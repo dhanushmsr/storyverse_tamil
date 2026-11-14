@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ta" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil StoryVerse AI — Autonomous Reels Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fefce8',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Tamil', sans-serif; background-color: #0b0f19; }
+    .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glow-gold { box-shadow: 0 0 25px rgba(234, 179, 8, 0.15); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #111827; }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-6 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-amber-500/20">
+        ௐ
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-amber-400 to-yellow-200 bg-clip-text text-transparent">Tamil StoryVerse AI</h1>
+        <p class="text-xs text-slate-400">Autonomous Tamil Storytelling & Reels Engine</p>
+      </div>
+    </div>
+
+    <!-- Operating Status & Emergency Switch -->
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-slate-300">Mode: <strong id="header-mode-badge" class="text-amber-400">Semi-Automatic</strong></span>
+      </div>
+
+      <button id="btn-emergency-stop" onclick="toggleEmergencyStop()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border border-rose-500/40 text-rose-300 bg-rose-500/10 hover:bg-rose-500/20">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
+        <span>Emergency Stop</span>
+      </button>
+
+      <!-- Notification Center Button -->
+      <button onclick="toggleNotificationDrawer()" class="relative p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+        <span id="notif-badge" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="flex-1 flex overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 border-r border-slate-800 bg-slate-900/40 p-4 flex flex-col gap-1 text-sm font-medium">
+      <button onclick="switchTab('dashboard')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-amber-400 bg-amber-500/10" data-tab="dashboard">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Dashboard</span>
+      </button>
+      <button onclick="switchTab('library')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-tab="library">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>Story Library</span>
+      </button>
+      <button onclick="switchTab('editor')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-tab="editor">
+        <i data-lucide="clapperboard" class="w-4 h-4"></i>
+        <span>Episode Studio</span>
+      </button>
+      <button onclick="switchTab('calendar')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-tab="calendar">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        <span>Publishing Queue</span>
+      </button>
+      <button onclick="switchTab('analytics')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-tab="analytics">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>Insights & Reports</span>
+      </button>
+      <button onclick="switchTab('settings')" class="tab-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-tab="settings">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Settings & Keys</span>
+      </button>
+
+      <div class="mt-auto pt-4 border-t border-slate-800/80">
+        <div class="glass-card p-3 rounded-xl flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-400">Meta API Status</p>
+            <p id="nav-ig-status" class="text-xs font-semibold text-amber-400">Pending Setup</p>
+          </div>
+          <i data-lucide="instagram" class="w-5 h-5 text-slate-400"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Tab Contents Container -->
+    <main class="flex-1 overflow-y-auto p-8">
+
+      <!-- ================= 1. DASHBOARD VIEW ================= -->
+      <section id="view-dashboard" class="space-y-8">
+        <!-- Overview Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-medium">Story Series</span>
+              <i data-lucide="library" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-total-series" class="text-3xl font-bold">0</span>
+              <span class="text-xs text-emerald-400"><strong id="stat-active-series">0</strong> Active</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-medium">Episodes Generated</span>
+              <i data-lucide="film" class="w-4 h-4 text-sky-400"></i>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-episodes-gen" class="text-3xl font-bold">0</span>
+              <span class="text-xs text-slate-400">Tamil 9:16 Reels</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-medium">Published Reels</span>
+              <i data-lucide="share-2" class="w-4 h-4 text-purple-400"></i>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-reels-pub" class="text-3xl font-bold">0</span>
+              <span class="text-xs text-purple-400">On Instagram</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-medium">Pending Review</span>
+              <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-pending-review" class="text-3xl font-bold">0</span>
+              <span class="text-xs text-amber-400">Episodes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automation & Scheduler Status Banner -->
+        <div class="glass-card glow-gold p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border-amber-500/20">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Autonomous Schedule</span>
+              <span class="text-xs text-slate-400">Daily Slots: 06:00 AM Gen • 07:30 AM Post (Asia/Kolkata)</span>
+            </div>
+            <h3 class="text-lg font-semibold">Continuous Multi-Episode Narrative Engine</h3>
+            <p class="text-xs text-slate-400 max-w-xl">
+              Tamil StoryVerse AI produces serialized Tamil stories, builds continuity memory across episodes, and renders 30s broadcast-ready Reels with Tamil voiceover and burned subtitles.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="openCreateSeriesModal()" class="px-4 py-2.5 rounded-xl font-medium text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Create Story Series</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Series Quick View -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">Active Story Series</h2>
+            <button onclick="switchTab('library')" class="text-xs text-amber-400 hover:underline">View All Series →</button>
+          </div>
+          <div id="dashboard-series-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Dynamic series cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. STORY LIBRARY VIEW ================= -->
+      <section id="view-library" class="space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Story Series Library</h2>
+            <p class="text-xs text-slate-400">Manage serialized stories, character profiles, and persistent narrative continuity.</p>
+          </div>
+          <button onclick="openCreateSeriesModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>New Tamil Series</span>
+          </button>
+        </div>
+
+        <div id="full-series-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- ================= 3. EPISODE STUDIO VIEW ================= -->
+      <section id="view-editor" class="space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Episode Studio & Media Review</h2>
+            <p class="text-xs text-slate-400">Review generated Tamil script, hear natural voiceovers, inspect 9:16 vertical Reel, and approve for publishing.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <select id="editor-series-selector" onchange="onEditorSeriesChange()" class="bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-700">
+              <!-- Series dropdown -->
+            </select>
+            <select id="editor-ep-selector" onchange="onEditorEpisodeChange()" class="bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-700">
+              <!-- Episode dropdown -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Column: Video & Audio Preview (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center">
+              <span class="text-xs text-slate-400 mb-2">Vertical 9:16 Instagram Reel Player</span>
+              <div class="w-64 h-[440px] bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden relative shadow-2xl flex items-center justify-center">
+                <video id="editor-video-player" controls class="w-full h-full object-cover">
+                  <source src="" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+
+            <!-- Voiceover Player -->
+            <div class="glass-card p-4 rounded-2xl space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Tamil Voiceover (ta-IN-PallaviNeural)</span>
+                <span id="editor-voice-dur">0.0s</span>
+              </div>
+              <audio id="editor-audio-player" controls class="w-full h-9 rounded-lg"></audio>
+            </div>
+          </div>
+
+          <!-- Right Column: Script, Scenes, & Instagram Metadata (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Script & Narration -->
+            <div class="glass-card p-5 rounded-2xl space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 id="editor-ep-title" class="font-bold text-amber-400">பகுதி 01: மௌனமான அழைப்புகள்</h3>
+                <span id="editor-ep-status" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/20 text-amber-300">Ready For Review</span>
+              </div>
+
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Opening Viral Hook (Tamil)</label>
+                <input id="editor-hook-input" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-200">
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs text-slate-400">Spoken Tamil Narration (~55-70 words)</label>
+                  <span id="editor-word-count" class="text-xs text-slate-400">0 words</span>
+                </div>
+                <textarea id="editor-narration-input" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 leading-relaxed"></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Ending Cliffhanger</label>
+                  <input id="editor-climax-input" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200">
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Next Episode Teaser</label>
+                  <input id="editor-teaser-input" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200">
+                </div>
+              </div>
+
+              <!-- Action Bar -->
+              <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+                <button onclick="regenerateCurrentEpisode()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-2">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Regenerate Episode</span>
+                </button>
+                <button onclick="approveCurrentEpisode()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  <span>Approve & Schedule Reel</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scene Gallery -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cinematic Scene Visuals (9:16 Framing)</h4>
+              <div id="editor-scenes-container" class="grid grid-cols-3 gap-3">
+                <!-- Scenes filled by JS -->
+              </div>
+            </div>
+
+            <!-- Caption & Hashtags -->
+            <div class="glass-card p-5 rounded-2xl space-y-3">
+              <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Instagram Publishing Package</h4>
+              <textarea id="editor-caption-preview" rows="4" readonly class="w-full bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 font-mono"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. PUBLISHING QUEUE & CALENDAR ================= -->
+      <section id="view-calendar" class="space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Publishing Queue & Calendar</h2>
+            <p class="text-xs text-slate-400">Scheduled automated Reels, container status, and audit records.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-3.5">Job ID</th>
+                <th class="p-3.5">Series & Episode</th>
+                <th class="p-3.5">Scheduled Slot</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5">Meta Container ID</th>
+                <th class="p-3.5">Published Media ID</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="publishing-table-body" class="divide-y divide-slate-800/60">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 5. ANALYTICS & WEEKLY REPORT ================= -->
+      <section id="view-analytics" class="space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Audience Insights & Analytics</h2>
+            <p class="text-xs text-slate-400">Performance metrics and strategic feedback to improve narrative retention.</p>
+          </div>
+          <button onclick="refreshWeeklyReport()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Generate Weekly Story Report</span>
+          </button>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="text-sm font-semibold mb-3">Weekly Storytelling Synthesis (Agent 10)</h3>
+          <pre id="analytics-report-content" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 font-mono whitespace-pre-wrap leading-relaxed">Loading insights...</pre>
+        </div>
+      </section>
+
+      <!-- ================= 6. SETTINGS VIEW ================= -->
+      <section id="view-settings" class="space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-bold">Platform Configuration</h2>
+          <p class="text-xs text-slate-400">Configure Meta Graph API credentials, automation modes, narration voices, and scheduling.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Automation Configuration -->
+          <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-sm text-amber-400">Automation & Scheduling</h3>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Operating Mode</label>
+              <select id="set-automation-mode" onchange="saveSetting('automation_mode', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs">
+                <option value="manual">Manual (Generate on request)</option>
+                <option value="semi_automatic">Semi-Automatic (Generate daily, publish on approval)</option>
+                <option value="fully_automatic">Fully Automatic (Autonomous 24/7 production & publish)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Daily Publishing Time (Asia/Kolkata)</label>
+              <input id="set-publish-time" type="time" onchange="saveSetting('daily_publish_time', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs">
+            </div>
+
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Default Narration Voice</label>
+              <select id="set-voice" onchange="saveSetting('preferred_voice', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs">
+                <option value="ta-IN-PallaviNeural">ta-IN-PallaviNeural (Female, Emotional, Natural)</option>
+                <option value="ta-IN-ValluvarNeural">ta-IN-ValluvarNeural (Male, Majestic, Storyteller)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Meta Instagram Graph API -->
+          <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-sm text-purple-400">Meta Instagram Graph API Credentials</h3>
+            <p class="text-xs text-slate-400">Configure official Meta App credentials for Reels publishing.</p>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Instagram User / Account ID</label>
+              <input id="set-ig-user" type="text" placeholder="e.g. 17841400000000000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Instagram Access Token (Long-lived)</label>
+              <input id="set-ig-token" type="password" placeholder="EAAB..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono">
+            </div>
+            <button onclick="saveInstagramKeys()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">
+              Save Instagram Credentials
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Create Series Modal -->
+  <div id="modal-create-series" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="glass-card p-6 rounded-2xl w-full max-w-lg space-y-4 border border-amber-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-amber-400">Create New Tamil Story Series</h3>
+        <button onclick="closeCreateSeriesModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Story Theme / Concept / Title</label>
+        <input id="modal-theme-input" type="text" placeholder="e.g. ஒரு தாயின் கடைசி கடிதம் (A Mother's Last Letter)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Category</label>
+          <select id="modal-category-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <option value="inspirational">Inspirational (ஊக்கமளிக்கும் கதைகள்)</option>
+            <option value="folklore">Folklore (நாட்டுப்புறக் கதைகள்)</option>
+            <option value="history">History (வரலாற்று நாயகர்கள்)</option>
+            <option value="mystery">Mystery (மறைந்துபோன மர்மம்)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Total Episodes</label>
+          <input id="modal-episodes-input" type="number" min="3" max="10" value="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+        <button onclick="closeCreateSeriesModal()" class="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white">Cancel</button>
+        <button id="modal-submit-btn" onclick="submitCreateSeries()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Synthesize Series</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <div id="drawer-notifications" class="fixed right-0 top-0 bottom-0 w-80 bg-slate-900 border-l border-slate-800 z-50 p-5 transform translate-x-full transition-transform duration-300 flex flex-col space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <h3 class="font-bold text-sm">Notifications</h3>
+      <button onclick="toggleNotificationDrawer()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="notif-list" class="flex-1 overflow-y-auto space-y-2.5">
+      <!-- Dynamic notifications -->
+    </div>
+  </div>
+
+  <!-- App Frontend Logic -->
+  <script>
+    let currentSeriesList = [];
+    let activeEpisodeId = null;
+
+    async function initApp() {
+      lucide.createIcons();
+      await loadDashboardStats();
+      await loadSeriesList();
+      await loadPublishingQueue();
+      await loadSettings();
+      await loadNotifications();
+      refreshWeeklyReport();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+      const activeSec = document.getElementById(`view-${tab}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('text-amber-400', 'bg-amber-500/10');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-amber-400', 'bg-amber-500/10');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    async function loadDashboardStats() {
+      try {
+        const res = await fetch('/api/dashboard/stats');
+        const data = await res.json();
+        document.getElementById('stat-total-series').innerText = data.total_series;
+        document.getElementById('stat-active-series').innerText = data.active_series;
+        document.getElementById('stat-episodes-gen').innerText = data.episodes_generated;
+        document.getElementById('stat-reels-pub').innerText = data.reels_published;
+        document.getElementById('stat-pending-review').innerText = data.pending_approval;
+        document.getElementById('header-mode-badge').innerText = data.automation_mode.replace('_', ' ').toUpperCase();
+        
+        const emBtn = document.getElementById('btn-emergency-stop');
+        if (data.emergency_stop) {
+          emBtn.classList.replace('text-rose-300', 'text-white');
+          emBtn.classList.replace('bg-rose-500/10', 'bg-rose-600');
+          emBtn.innerHTML = `<i data-lucide="alert-octagon" class="w-4 h-4"></i><span>STOPPED (Click to Resume)</span>`;
+        } else {
+          emBtn.classList.replace('bg-rose-600', 'bg-rose-500/10');
+          emBtn.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i><span>Emergency Stop</span>`;
+        }
+
+        const navIg = document.getElementById('nav-ig-status');
+        navIg.innerText = data.instagram_connected ? 'Connected' : 'Credentials Pending';
+        navIg.className = data.instagram_connected ? 'text-xs font-semibold text-emerald-400' : 'text-xs font-semibold text-amber-400';
+        lucide.createIcons();
+      } catch (e) {
+        console.error('Stats error:', e);
+      }
+    }
+
+    async function loadSeriesList() {
+      try {
+        const res = await fetch('/api/series');
+        currentSeriesList = await res.json();
+
+        // Render dashboard grid
+        const dashGrid = document.getElementById('dashboard-series-grid');
+        const fullList = document.getElementById('full-series-list');
+        const editorSeriesSelect = document.getElementById('editor-series-selector');
+
+        dashGrid.innerHTML = '';
+        fullList.innerHTML = '';
+        editorSeriesSelect.innerHTML = '';
+
+        if (currentSeriesList.length === 0) {
+          dashGrid.innerHTML = `<div class="p-4 text-xs text-slate-500 col-span-3">No active story series yet. Click "Create Story Series" to begin.</div>`;
+          return;
+        }
+
+        currentSeriesList.forEach(s => {
+          // Dashboard card
+          dashGrid.innerHTML += `
+            <div class="glass-card p-5 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold uppercase">${s.category}</span>
+                <span class="text-xs text-slate-400">Part ${s.current_episode_number} of ${s.total_estimated_episodes}</span>
+              </div>
+              <h4 class="font-bold text-slate-100">${s.title_tamil}</h4>
+              <p class="text-xs text-slate-400 line-clamp-2">${s.synopsis}</p>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                <button onclick="generateNextEpisode('${s.series_id}')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Gen Episode ${s.current_episode_number}
+                </button>
+                <button onclick="viewSeriesInStudio('${s.series_id}')" class="text-xs text-slate-400 hover:text-white">Studio →</button>
+              </div>
+            </div>
+          `;
+
+          // Full library card
+          fullList.innerHTML += `
+            <div class="glass-card p-6 rounded-2xl space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-lg font-bold text-amber-400">${s.title_tamil}</h3>
+                  <p class="text-xs text-slate-400">${s.title} • ${s.series_id}</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold ${s.status === 'active' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'}">${s.status.toUpperCase()}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${s.synopsis}</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+                <span>Progress: ${s.published_episode_count} / ${s.total_estimated_episodes} published</span>
+                <div class="flex gap-2">
+                  <button onclick="toggleSeriesPause('${s.series_id}', '${s.status}')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">
+                    ${s.status === 'active' ? 'Pause' : 'Resume'}
+                  </button>
+                  <button onclick="generateNextEpisode('${s.series_id}')" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs">
+                    Generate Part ${s.current_episode_number}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Editor Select
+          editorSeriesSelect.innerHTML += `<option value="${s.series_id}">${s.title_tamil}</option>`;
+        });
+
+        if (currentSeriesList.length > 0) {
+          onEditorSeriesChange();
+        }
+        lucide.createIcons();
+      } catch (e) {
+        console.error('Error loading series:', e);
+      }
+    }
+
+    async function onEditorSeriesChange() {
+      const seriesId = document.getElementById('editor-series-selector').value;
+      if (!seriesId) return;
+
+      const res = await fetch(`/api/series/${seriesId}/episodes`);
+      const episodes = await res.json();
+      const epSelect = document.getElementById('editor-ep-selector');
+      epSelect.innerHTML = '';
+
+      if (episodes.length === 0) {
+        epSelect.innerHTML = '<option value="">No episodes generated</option>';
+        return;
+      }
+
+      episodes.forEach(ep => {
+        epSelect.innerHTML += `<option value="${ep.id}">Part ${ep.episode_number}: ${ep.title_tamil}</option>`;
+      });
+
+      onEditorEpisodeChange();
+    }
+
+    async function onEditorEpisodeChange() {
+      const epId = document.getElementById('editor-ep-selector').value;
+      if (!epId) return;
+      activeEpisodeId = epId;
+
+      const res = await fetch(`/api/episodes/${epId}`);
+      const data = await res.json();
+
+      document.getElementById('editor-ep-title').innerText = `${data.title_tamil} (${data.series_title_tamil})`;
+      document.getElementById('editor-ep-status').innerText = data.status.toUpperCase();
+      document.getElementById('editor-hook-input').value = data.opening_hook_tamil || '';
+      document.getElementById('editor-narration-input').value = data.narration_tamil || '';
+      document.getElementById('editor-word-count').innerText = `${data.word_count || 0} words`;
+      document.getElementById('editor-climax-input').value = data.ending_cliffhanger_tamil || '';
+      document.getElementById('editor-teaser-input').value = data.next_episode_teaser_tamil || '';
+      document.getElementById('editor-voice-dur').innerText = `${data.duration_seconds || 0}s`;
+
+      // Set audio/video
+      const vPlayer = document.getElementById('editor-video-player');
+      if (data.video_url) {
+        vPlayer.src = data.video_url;
+      }
+      const aPlayer = document.getElementById('editor-audio-player');
+      if (data.audio_url) {
+        aPlayer.src = data.audio_url;
+      }
+
+      // Caption
+      document.getElementById('editor-caption-preview').value = data.caption || '';
+
+      // Scenes
+      const scenesContainer = document.getElementById('editor-scenes-container');
+      scenesContainer.innerHTML = '';
+      (data.scenes || []).forEach(sc => {
+        scenesContainer.innerHTML += `
+          <div class="glass-card p-2 rounded-xl text-center space-y-1">
+            <img src="${sc.image_url}" class="w-full h-36 object-cover rounded-lg border border-slate-800" onerror="this.src='https://placehold.co/1080x1920/1e293b/eab308?text=Scene+Frame'">
+            <p class="text-[10px] text-slate-400 truncate">${sc.description || sc.prompt}</p>
+          </div>
+        `;
+      });
+    }
+
+    async function generateNextEpisode(seriesId) {
+      alert(`Autonomous Pipeline initiated for ${seriesId}. Generating scene visuals, voiceover, and assembling Reel via FFmpeg...`);
+      try {
+        const res = await fetch(`/api/series/${seriesId}/generate-next`, { method: 'POST' });
+        const result = await res.json();
+        alert(`Success! Generated Episode ${result.episode_number}. Video rendered: ${result.video_path}`);
+        await loadDashboardStats();
+        await loadSeriesList();
+      } catch (e) {
+        alert('Generation failed: ' + e.message);
+      }
+    }
+
+    async function approveCurrentEpisode() {
+      if (!activeEpisodeId) return;
+      try {
+        const res = await fetch(`/api/episodes/${activeEpisodeId}/approve`, { method: 'POST' });
+        const d = await res.json();
+        alert('Episode approved and added to official Instagram Publishing Queue!');
+        await loadDashboardStats();
+        await loadPublishingQueue();
+        onEditorEpisodeChange();
+      } catch (e) {
+        alert('Approval failed: ' + e.message);
+      }
+    }
+
+    async function loadPublishingQueue() {
+      try {
+        const res = await fetch('/api/publishing/queue');
+        const queue = await res.json();
+        const tbody = document.getElementById('publishing-table-body');
+        tbody.innerHTML = '';
+
+        if (queue.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No scheduled publishing jobs in queue.</td></tr>`;
+          return;
+        }
+
+        queue.forEach(j => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="p-3.5 font-mono text-[11px] text-slate-400">${j.job_id}</td>
+              <td class="p-3.5 font-medium">${j.series_title_tamil} (Part ${j.episode_number})</td>
+              <td class="p-3.5 text-slate-400">${new Date(j.scheduled_for).toLocaleString()}</td>
+              <td class="p-3.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${j.status === 'published' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${j.status.toUpperCase()}</span>
+              </td>
+              <td class="p-3.5 font-mono text-[10px] text-slate-400">${j.ig_container_id || '—'}</td>
+              <td class="p-3.5 font-mono text-[10px] text-slate-400">${j.ig_media_id || '—'}</td>
+              <td class="p-3.5 text-right">
+                <button class="text-xs text-rose-400 hover:underline">Cancel</button>
+              </td>
+            </tr>
+          `;
+        });
+      } catch (e) {
+        console.error('Queue error:', e);
+      }
+    }
+
+    async function toggleEmergencyStop() {
+      const res = await fetch('/api/emergency-stop/toggle', { method: 'POST' });
+      const d = await res.json();
+      await loadDashboardStats();
+    }
+
+    async function loadNotifications() {
+      try {
+        const res = await fetch('/api/notifications');
+        const notifs = await res.json();
+        const list = document.getElementById('notif-list');
+        list.innerHTML = '';
+        if (notifs.length > 0) {
+          document.getElementById('notif-badge').classList.remove('hidden');
+        }
+        notifs.forEach(n => {
+          list.innerHTML += `
+            <div class="glass-card p-3 rounded-xl border border-slate-800 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-400">${n.title}</span>
+                <span class="text-[10px] text-slate-500">${new Date(n.created_at).toLocaleTimeString()}</span>
+              </div>
+              <p class="text-xs text-slate-300">${n.message}</p>
+            </div>
+          `;
+        });
+      } catch (e) {
+        console.error('Notif error:', e);
+      }
+    }
+
+    function toggleNotificationDrawer() {
+      const drawer = document.getElementById('drawer-notifications');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function openCreateSeriesModal() {
+      document.getElementById('modal-create-series').classList.remove('hidden');
+    }
+    function closeCreateSeriesModal() {
+      document.getElementById('modal-create-series').classList.add('hidden');
+    }
+
+    async function submitCreateSeries() {
+      const theme = document.getElementById('modal-theme-input').value;
+      const cat = document.getElementById('modal-category-select').value;
+      const eps = parseInt(document.getElementById('modal-episodes-input').value);
+      if (!theme) return alert('Please enter a theme/title');
+
+      const btn = document.getElementById('modal-submit-btn');
+      btn.innerText = 'Creating Arc...';
+      try {
+        const res = await fetch('/api/series', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ theme, category: cat, suggested_episodes: eps })
+        });
+        const d = await res.json();
+        closeCreateSeriesModal();
+        await loadSeriesList();
+        await loadDashboardStats();
+        alert(`Series "${d.title_tamil}" synthesized successfully!`);
+      } catch (e) {
+        alert('Failed: ' + e.message);
+      } finally {
+        btn.innerText = 'Synthesize Series';
+      }
+    }
+
+    async function refreshWeeklyReport() {
+      try {
+        const res = await fetch('/api/analytics/weekly-report');
+        const data = await res.json();
+        document.getElementById('analytics-report-content').innerText = data.report_markdown;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadSettings() {
+      const res = await fetch('/api/settings');
+      const data = await res.json();
+      if (data.automation_mode) document.getElementById('set-automation-mode').value = data.automation_mode;
+      if (data.daily_publish_time) document.getElementById('set-publish-time').value = data.daily_publish_time;
+      if (data.preferred_voice) document.getElementById('set-voice').value = data.preferred_voice;
+    }
+
+    async function saveSetting(key, val) {
+      await fetch(`/api/settings/${key}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ value: val })
+      });
+      await loadDashboardStats();
+    }
+
+    async function toggleSeriesPause(seriesId, currentStatus) {
+      const newStatus = currentStatus === 'active' ? 'paused' : 'active';
+      await fetch(`/api/series/${seriesId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+      });
+      await loadSeriesList();
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
+

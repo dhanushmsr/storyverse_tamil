@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.pytest_cache/
+
+# Media binaries (preserve folder structure via .gitkeep)
+media/final_reels/*
+!media/final_reels/.gitkeep
+media/generated_images/*
+!media/generated_images/.gitkeep
+media/voiceovers/*
+!media/voiceovers/.gitkeep
+media/subtitles/*
+!media/subtitles/.gitkeep
+media/background_music/*
+!media/background_music/.gitkeep
+media/character_references/*
+!media/character_references/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

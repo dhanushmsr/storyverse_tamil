@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  storyverse-app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: storyverse_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - TIMEZONE=Asia/Kolkata
+      - DATABASE_URL=sqlite+aiosqlite:///./storyverse.db
+      - SYNC_DATABASE_URL=sqlite:///./storyverse.db
+    env_file:
+      - .env
+    volumes:
+      - ./media:/app/media
+      - ./storyverse.db:/app/storyverse.db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/dashboard/stats"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+

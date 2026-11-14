@@ -1,0 +1,66 @@
+project:
+  name: "Tamil StoryVerse AI"
+  timezone: "Asia/Kolkata"
+  environment: "development"
+
+instagram:
+  enabled: true
+  account_type: "professional"
+  publishing_enabled: false
+  share_to_feed: true
+  api_version: "v21.0"
+  access_token_env: "INSTAGRAM_ACCESS_TOKEN"
+  account_id_env: "INSTAGRAM_USER_ID"
+  app_id_env: "INSTAGRAM_APP_ID"
+  app_secret_env: "INSTAGRAM_APP_SECRET"
+
+automation:
+  mode: "semi_automatic" # manual, semi_automatic, fully_automatic
+  daily_generation: true
+  daily_publishing: true
+  preferred_publish_time: "07:30"
+  target_episode_duration: 30
+  max_retry_attempts: 3
+  emergency_stop: false
+
+content:
+  primary_language: "ta"
+  secondary_language: "en"
+  default_category: "inspirational"
+  target_audience: "general_tamil_audience"
+  story_continuity: "enabled"
+  original_story_preferred: true
+  copyright_validation: true
+  max_concurrent_series: 3
+
+video:
+  aspect_ratio: "9:16"
+  width: 1080
+  height: 1920
+  fps: 30
+  format: "mp4"
+  codec: "h264"
+
+audio:
+  narration_language: "ta-IN"
+  voice_gender: "female" # female (Pallavi) or male (Valluvar)
+  voice_name: "ta-IN-PallaviNeural"
+  background_music: "licensed_only"
+  subtitles: true
+  ducking_db: -18
+
+publishing:
+  require_approval: true
+  duplicate_prevention: true
+  verify_after_publish: true
+
+storage:
+  provider: "local"
+  base_dir: "media"
+  retention_days: 90
+
+notifications:
+  dashboard: true
+  email: false
+  telegram: false
+
