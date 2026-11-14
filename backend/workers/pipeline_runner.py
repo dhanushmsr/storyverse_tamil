@@ -130,13 +130,23 @@ class AutonomousPipelineRunner:
         )
         ep_record.audio_duration_seconds = voice_res["duration_seconds"]
 
-        # Step 5: Scene Visuals Generation (Agent 5)
+        # Step 5: Scene Visuals & Real-Time Character Motion Video Generation (Agent 5)
         scene_dir = media_base / "generated_images" / series_id / f"ep_{episode_number}"
         char_refs = context.get("characters", [])
         scene_imgs = await self.visual_agent.generate_scene_visuals(
             scenes=script_data.get("scenes", []),
             character_references=char_refs,
             episode_dir=scene_dir
+        )
+
+        # Generate real-time animated character video clips (moving human, talking mouth, blinking eyes, dynamic particles)
+        num_scenes = max(1, len(script_data.get("scenes", [1])))
+        scene_duration = max(4.0, ep_record.audio_duration_seconds / num_scenes)
+        motion_clips = await self.visual_agent.generate_scene_motion_videos(
+            scenes=script_data.get("scenes", []),
+            character_references=char_refs,
+            episode_dir=scene_dir,
+            duration_per_scene=scene_duration
         )
 
         # Step 6: Video Assembly & Rendering (Agent 7)
@@ -149,7 +159,8 @@ class AutonomousPipelineRunner:
             subtitles_srt=srt_file,
             episode_title_tamil=ep_record.title_tamil,
             episode_number=episode_number,
-            output_video_path=final_video_path
+            output_video_path=final_video_path,
+            scene_videos=motion_clips
         )
 
         # Step 7: Marketing Content (Agent 8)

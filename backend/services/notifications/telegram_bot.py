@@ -28,7 +28,8 @@ class TelegramStoryVerseBot:
     def __init__(self):
         self.bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "9059918681:AAEP6cCXRA7EzIjGwslxGnq7Eq0sfMVBgAQ")
         self.chat_id = os.getenv("TELEGRAM_CHAT_ID", "5625416989")
-        self.base_url = f"https://api.telegram.org/bot{self.bot_token}"
+        api_base = os.getenv("TELEGRAM_API_BASE_URL", "https://api.telegram.org").rstrip("/")
+        self.base_url = f"{api_base}/bot{self.bot_token}"
         self.last_update_id = 0
 
     async def send_full_story_alert(

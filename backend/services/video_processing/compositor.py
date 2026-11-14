@@ -20,6 +20,7 @@ class FFmpegVideoCompositor:
         episode_title_tamil: str,
         episode_number: int,
         output_video_path: Path,
+        scene_videos: Optional[List[Path]] = None,
         target_fps: int = 30,
         target_width: int = 1080,
         target_height: int = 1920
@@ -35,23 +36,28 @@ class FFmpegVideoCompositor:
         num_scenes = max(1, len(scene_images))
         time_per_scene = total_duration / num_scenes
 
-        # Build scene clips with subtle Ken-Burns zoom
         temp_clips: List[Path] = []
         temp_dir = output_video_path.parent / "temp_segments"
         temp_dir.mkdir(parents=True, exist_ok=True)
 
-        for idx, img_path in enumerate(scene_images, 1):
-            clip_path = temp_dir / f"scene_{idx}.mp4"
-            await self._create_scene_clip(
-                image_path=img_path,
-                duration=time_per_scene,
-                output_clip=clip_path,
-                width=target_width,
-                height=target_height,
-                fps=target_fps,
-                zoom_in=(idx % 2 == 1)
-            )
-            temp_clips.append(clip_path)
+        # Check if real-time motion video clips were provided
+        if scene_videos and len(scene_videos) > 0:
+            temp_clips = [Path(p) for p in scene_videos if Path(p).exists()]
+
+        # Build scene clips with subtle Ken-Burns zoom if no video clips provided
+        if not temp_clips:
+            for idx, img_path in enumerate(scene_images, 1):
+                clip_path = temp_dir / f"scene_{idx}.mp4"
+                await self._create_scene_clip(
+                    image_path=img_path,
+                    duration=time_per_scene,
+                    output_clip=clip_path,
+                    width=target_width,
+                    height=target_height,
+                    fps=target_fps,
+                    zoom_in=(idx % 2 == 1)
+                )
+                temp_clips.append(clip_path)
 
         # Create concat list file
         concat_txt = temp_dir / "concat_list.txt"

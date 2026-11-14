@@ -27,9 +27,11 @@ media/background_music/*
 !media/background_music/.gitkeep
 media/character_references/*
 !media/character_references/.gitkeep
+media/test_motion/
 
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+

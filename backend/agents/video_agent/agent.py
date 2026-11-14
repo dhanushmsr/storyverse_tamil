@@ -27,7 +27,8 @@ class VideoProductionAgent:
         episode_title_tamil: str,
         episode_number: int,
         output_video_path: Path,
-        background_genre: str = "emotional_cinematic"
+        background_genre: str = "emotional_cinematic",
+        scene_videos: Optional[List[Path]] = None
     ) -> Dict[str, Any]:
         output_video_path = Path(output_video_path)
         output_video_path.parent.mkdir(parents=True, exist_ok=True)
@@ -43,7 +44,8 @@ class VideoProductionAgent:
             subtitles_srt=subtitles_srt,
             episode_title_tamil=episode_title_tamil,
             episode_number=episode_number,
-            output_video_path=output_video_path
+            output_video_path=output_video_path,
+            scene_videos=scene_videos
         )
 
         file_size = final_video.stat().st_size if final_video.exists() else 0
