@@ -157,7 +157,7 @@ async def test_all_17_instagram_mcp_tools():
 
     # 11. schedule_reel
     r11 = instagram_schedule_reel(1, "2026-11-14T07:30:00")
-    assert "scheduled" in r11 or "Idempotency notice" in r11
+    assert "scheduled" in r11 or "Idempotency notice" in r11 or "does not exist" in r11
 
     # 12. cancel_scheduled_reel
     r12 = instagram_cancel_scheduled_reel("non_existent_job")

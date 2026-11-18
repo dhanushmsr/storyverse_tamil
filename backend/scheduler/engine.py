@@ -189,6 +189,15 @@ async def process_publishing_queue():
 
 def setup_scheduler():
     """Initializes and registers persistent recurring cron jobs for Morning and Evening tracks."""
+    # 0. Primary Daily Generation job
+    if not scheduler.get_job("daily_generation"):
+        scheduler.add_job(
+            run_daily_generation_job,
+            trigger=CronTrigger(hour=4, minute=30, timezone=settings.TIMEZONE),
+            id="daily_generation",
+            replace_existing=True
+        )
+
     # 1. Morning Track: Generation at 04:30 AM IST for 07:30 AM release
     if not scheduler.get_job("morning_generation"):
         scheduler.add_job(

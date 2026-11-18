@@ -390,6 +390,11 @@ class ReelsProject(Base):
     narrator_voice_id = Column(String(100), default="male_deep_cinematic")
     visual_style = Column(String(100), default="documentary")
     final_video_path = Column(Text, nullable=True)
+    quality_score = Column(Float, default=0.0)
+    quality_report = Column(JSON, nullable=True)
+    total_cost_usd = Column(Float, default=0.0)
+    editing_plan = Column(JSON, nullable=True)
+    caption_style = Column(String(50), default="modern_reels")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
@@ -434,6 +439,9 @@ class ProjectScene(Base):
     video_clip_path = Column(Text, nullable=True)
     audio_clip_path = Column(Text, nullable=True)
     thumbnail_path = Column(Text, nullable=True)
+    shot_type = Column(String(50), default="medium_shot")
+    cost_usd = Column(Float, default=0.0)
+    quality_score = Column(Float, default=0.0)
     generation_status = Column(String(50), default="pending")   # pending/generating/done/failed
     generation_provider = Column(String(100), nullable=True)
     generation_error = Column(Text, nullable=True)

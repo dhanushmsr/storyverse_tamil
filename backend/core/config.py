@@ -1,4 +1,5 @@
 import os
+import shutil
 import yaml
 from pathlib import Path
 from typing import Any, Dict
@@ -8,6 +9,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+# Ensure FFmpeg is available in system PATH
+def _ensure_ffmpeg_in_path():
+    if not shutil.which("ffmpeg"):
+        try:
+            import imageio_ffmpeg
+            ffmpeg_dir = os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe())
+            if os.path.isdir(ffmpeg_dir):
+                os.environ["PATH"] = ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
+        except Exception:
+            pass
+    # Also check .venv/Scripts
+    venv_scripts = BASE_DIR / ".venv" / "Scripts"
+    if venv_scripts.exists() and str(venv_scripts) not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = str(venv_scripts) + os.pathsep + os.environ.get("PATH", "")
+
+_ensure_ffmpeg_in_path()
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Tamil StoryVerse AI"

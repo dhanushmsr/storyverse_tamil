@@ -85,6 +85,10 @@ class AutonomousPipelineRunner:
         if not series or series.status == SeriesStatus.PAUSED:
             return {"status": "skipped", "reason": f"Series {series_id} is inactive or paused.", "track": track}
 
+        series_pk = series.id
+        series_category = series.category or "emotional_cinematic"
+        series_title_tamil = series.title_tamil or "தமிழ் கதை"
+
         # Select narration voice based on track / series configuration
         voice_name = series.preferred_voice or ("ta-IN-PallaviNeural" if track == "morning" else "ta-IN-ValluvarNeural")
 
@@ -116,40 +120,80 @@ class AutonomousPipelineRunner:
             self.db.add(ep_record)
             self.db.commit()
 
-        # Step 4: Voiceover Generation (Agent 6)
+        # Step 4: Voiceover Generation with Directed Emotive Pacing (Agent 6)
         media_base = Path("media")
         voice_dir = media_base / "voiceovers" / series_id
         audio_file = voice_dir / f"ep_{episode_number}_voice.mp3"
         srt_file = media_base / "subtitles" / series_id / f"ep_{episode_number}_sub.srt"
 
+        # Determine emotion style from genre/category
+        cat_lower = (series_category or "").lower()
+        if any(w in cat_lower for w in ["suspense", "thriller", "horror", "mystery", "crime"]):
+            voice_style = "suspense"
+        elif any(w in cat_lower for w in ["inspire", "success", "motivation", "finance"]):
+            voice_style = "inspirational"
+        elif any(w in cat_lower for w in ["happy", "comedy", "light"]):
+            voice_style = "happiness"
+        else:
+            voice_style = "emotional"
+
         voice_res = await self.voice_agent.generate_narration(
             narration_tamil=ep_record.narration_tamil,
             voice_name=voice_name,
             output_audio_path=audio_file,
-            output_srt_path=srt_file
+            output_srt_path=srt_file,
+            style=voice_style
         )
         ep_record.audio_duration_seconds = voice_res["duration_seconds"]
 
-        # Step 5: Scene Visuals & Real-Time Character Motion Video Generation (Agent 5)
-        scene_dir = media_base / "generated_images" / series_id / f"ep_{episode_number}"
+        # Step 5: Professional Video Director Pre-Visualization Plan (Agent 7)
         char_refs = context.get("characters", [])
+        editing_plan = await self.video_agent.create_editing_plan(
+            script_data=script_data,
+            characters=char_refs,
+            genre=series_category,
+            target_total_duration=ep_record.audio_duration_seconds or 30.0
+        )
+
+        # Merge director scene specifications into generation scenes
+        director_scenes = editing_plan.get("scenes", [])
+        planned_scenes = []
+        raw_scenes = script_data.get("scenes", [])
+        for idx, r_sc in enumerate(raw_scenes):
+            sc_copy = dict(r_sc)
+            if idx < len(director_scenes):
+                d_sc = director_scenes[idx]
+                sc_copy["shot_type"] = d_sc.get("shot_type", "medium_shot")
+                sc_copy["camera_movement"] = d_sc.get("camera_movement", "slow_push_in")
+                sc_copy["duration"] = d_sc.get("duration", 6.0)
+                sc_copy["has_human"] = d_sc.get("has_human", True)
+                sc_copy["emotional_tone"] = d_sc.get("emotional_tone", "dramatic")
+                sc_copy["caption_highlight_keywords"] = d_sc.get("caption_highlight_keywords", [])
+            planned_scenes.append(sc_copy)
+
+        if not planned_scenes:
+            planned_scenes = raw_scenes
+
+        # Step 6: Distinct Scene Visuals & Real-Time Character Motion Video Generation (Agent 5)
+        scene_dir = media_base / "generated_images" / series_id / f"ep_{episode_number}"
         scene_imgs = await self.visual_agent.generate_scene_visuals(
-            scenes=script_data.get("scenes", []),
+            scenes=planned_scenes,
             character_references=char_refs,
             episode_dir=scene_dir
         )
 
-        # Generate real-time animated character video clips (moving human, talking mouth, blinking eyes, dynamic particles)
-        num_scenes = max(1, len(script_data.get("scenes", [1])))
-        scene_duration = max(4.0, ep_record.audio_duration_seconds / num_scenes)
+        num_scenes = max(1, len(planned_scenes))
+        default_scene_dur = max(4.0, ep_record.audio_duration_seconds / num_scenes)
+        q_tier = os.getenv("GENERATION_QUALITY_MODE", "draft").lower()
         motion_clips = await self.visual_agent.generate_scene_motion_videos(
-            scenes=script_data.get("scenes", []),
+            scenes=planned_scenes,
             character_references=char_refs,
             episode_dir=scene_dir,
-            duration_per_scene=scene_duration
+            duration_per_scene=default_scene_dur,
+            quality_tier=q_tier
         )
 
-        # Step 6: Video Assembly & Rendering (Agent 7)
+        # Step 7: Professional Video Assembly & Audio Ducking Composite (Agent 7)
         reel_dir = media_base / "final_reels" / series_id
         final_video_path = reel_dir / f"ep_{episode_number}_reel.mp4"
 
@@ -160,14 +204,15 @@ class AutonomousPipelineRunner:
             episode_title_tamil=ep_record.title_tamil,
             episode_number=episode_number,
             output_video_path=final_video_path,
-            scene_videos=motion_clips
+            scene_videos=motion_clips,
+            editing_plan=editing_plan
         )
 
         # Step 7: Marketing Content (Agent 8)
         marketing_pkg = self.marketing_agent.generate_social_package(
             episode_data=script_data,
-            series_title_tamil=series.title_tamil,
-            category=series.category
+            series_title_tamil=series_title_tamil,
+            category=series_category
         )
 
         # Step 8: Quality Control Engine
@@ -206,7 +251,9 @@ class AutonomousPipelineRunner:
         )
 
         # Increment current episode number
-        series.current_episode_number = episode_number + 1
+        series_obj = self.db.query(StorySeries).filter_by(id=series_pk).first()
+        if series_obj:
+            series_obj.current_episode_number = episode_number + 1
 
         mode = self.get_automation_mode()
         if mode == "fully_automatic" and qc_res["passed"]:
@@ -221,9 +268,9 @@ class AutonomousPipelineRunner:
         self.db.commit()
         self._notify(
             title=f"Episode {episode_number} Ready ({track.title()} Track)",
-            message=f"Series '{series.title_tamil}' Episode {episode_number} generated for {track} slot. Mode: {mode}.",
+            message=f"Series '{series_title_tamil}' Episode {episode_number} generated for {track} slot. Mode: {mode}.",
             category="success",
-            series_name=series.title_tamil,
+            series_name=series_title_tamil,
             episode_number=episode_number
         )
 
@@ -232,7 +279,7 @@ class AutonomousPipelineRunner:
             from backend.services.notifications.dispatcher import TelegramNotificationDispatcher
             tg = TelegramNotificationDispatcher()
             asyncio.create_task(tg.notify_episode_ready(
-                series_title=series.title_tamil,
+                series_title=series_title_tamil,
                 episode_number=episode_number,
                 duration_sec=ep_record.audio_duration_seconds,
                 track=track
@@ -318,15 +365,23 @@ class AutonomousPipelineRunner:
             self.db.add(es)
 
     def _schedule_publishing_job(self, ep_record, scheduled_time: datetime):
+        idemp = f"idemp_{ep_record.id}"
+        existing = self.db.query(PublishingJob).filter_by(idempotency_key=idemp).first()
+        if existing:
+            existing.scheduled_for = scheduled_time
+            existing.status = PublishingStatus.PENDING
+            return existing
+
         job_id = f"job_ep_{ep_record.id}_{int(scheduled_time.timestamp())}"
         job = PublishingJob(
             job_id=job_id,
             episode_id=ep_record.id,
             status=PublishingStatus.PENDING,
             scheduled_for=scheduled_time,
-            idempotency_key=f"idemp_{ep_record.id}"
+            idempotency_key=idemp
         )
         self.db.add(job)
+        return job
 
     def _notify(self, title: str, message: str, category: str = "info", series_name: str = None, episode_number: int = None):
         notif = Notification(

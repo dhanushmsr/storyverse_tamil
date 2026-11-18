@@ -5,8 +5,25 @@ using edge-tts with pitch/rate modulation.
 import asyncio
 import os
 import re
+import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+from backend.services.ai_providers.voice_providers import (
+    get_tts_provider,
+    VOICE_PROVIDER_REGISTRY,
+    MissingTTSCredentialsError,
+)
+
+
+def _get_ffmpeg_bin() -> str:
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    venv_exe = Path(__file__).resolve().parent.parent.parent.parent / ".venv" / "Scripts" / "ffmpeg.exe"
+    if venv_exe.exists():
+        return str(venv_exe)
+    return "ffmpeg"
 
 
 # ---------------------------------------------------------------------------
@@ -280,38 +297,82 @@ class MultiVoiceEngine:
     async def _run_edge_tts(
         self, text: str, profile: Dict[str, Any], output_path: Path
     ) -> None:
-        """Call edge-tts CLI with pitch and rate parameters."""
-        cmd = [
-            "edge-tts",
-            "--voice", profile["edge_tts_voice"],
-            "--pitch", profile["pitch"],
-            "--rate", profile["rate"],
-            "--text", text,
-            "--write-media", str(output_path),
-        ]
+        """Call edge-tts Python API with pitch and rate parameters, with graceful CLI and gTTS fallbacks."""
+        import edge_tts
+        try:
+            communicate = edge_tts.Communicate(
+                text,
+                profile["edge_tts_voice"],
+                pitch=profile.get("pitch", "+0Hz"),
+                rate=profile.get("rate", "+0%")
+            )
+            with open(output_path, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+            if output_path.exists() and output_path.stat().st_size > 500:
+                return
+        except Exception:
+            pass
 
-        proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
-        )
-        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=120)
-        if proc.returncode != 0:
-            err = stderr.decode("utf-8", errors="replace")
-            raise RuntimeError(f"edge-tts failed for voice {profile['id']}: {err}")
+        # Subprocess CLI fallback
+        try:
+            cmd = [
+                "edge-tts",
+                "--voice", profile["edge_tts_voice"],
+                "--pitch", profile["pitch"],
+                "--rate", profile["rate"],
+                "--text", text,
+                "--write-media", str(output_path),
+            ]
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=60)
+            if proc.returncode == 0 and output_path.exists() and output_path.stat().st_size > 500:
+                return
+        except Exception:
+            pass
+
+        # Final fallback: gTTS
+        from gtts import gTTS
+        loop = asyncio.get_event_loop()
+        await loop.run_in_executor(None, lambda: gTTS(text=text, lang="ta").save(str(output_path)))
+
+    def list_providers(self) -> List[Dict[str, Any]]:
+        """Return list of supported Tamil TTS providers with metadata and configuration health."""
+        providers = []
+        for name, cls in VOICE_PROVIDER_REGISTRY.items():
+            instance = cls()
+            is_valid, err = instance.validate_credentials()
+            providers.append({
+                "id": name,
+                "name": name.replace("_", " ").title(),
+                "cost_per_1k_chars": instance.cost_per_1k_chars,
+                "supports_emotions": instance.supports_emotions,
+                "is_configured": is_valid,
+                "status_note": "Configured & Ready" if is_valid else (err or "Missing Credentials"),
+                "voices": instance.list_voices()
+            })
+        return providers
 
     async def _get_audio_duration(self, audio_path: Path) -> float:
-        """Use ffprobe to get duration; return 0.0 on failure."""
+        """Use ffmpeg to get duration accurately; return 5.0 on failure."""
         try:
+            cmd = [_get_ffmpeg_bin(), "-i", str(audio_path)]
             proc = await asyncio.create_subprocess_exec(
-                "ffprobe", "-v", "error",
-                "-show_entries", "format=duration",
-                "-of", "default=noprint_wrappers=1:nokey=1",
-                str(audio_path),
+                *cmd,
                 stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.PIPE,
             )
-            stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=15)
-            return float(stdout.decode().strip())
+            _, stderr = await asyncio.wait_for(proc.communicate(), timeout=15)
+            text = stderr.decode("utf-8", errors="ignore")
+            match = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", text)
+            if match:
+                hours, mins, secs = match.groups()
+                return round(int(hours) * 3600 + int(mins) * 60 + float(secs), 2)
         except Exception:
-            return 0.0
+            pass
+        return 5.0
