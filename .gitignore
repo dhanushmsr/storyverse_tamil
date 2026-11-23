@@ -15,6 +15,8 @@ __pycache__/
 .pytest_cache/
 
 # Media binaries (preserve folder structure via .gitkeep)
+media/studio_projects/*
+!media/studio_projects/.gitkeep
 media/final_reels/*
 !media/final_reels/.gitkeep
 media/generated_images/*

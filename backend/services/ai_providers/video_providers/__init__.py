@@ -16,6 +16,7 @@ from backend.services.ai_providers.video_providers.local_standard import (
     LocalStandardVideoProvider,
 )
 from backend.services.ai_providers.video_providers.colab_gpu import ColabGPUVideoProvider
+from backend.services.ai_providers.video_providers.blender_3d import Blender3DVideoProvider
 
 VIDEO_PROVIDER_REGISTRY: Dict[str, Type[BaseVideoProvider]] = {
     "fal_kling": FalKlingVideoProvider,
@@ -23,6 +24,7 @@ VIDEO_PROVIDER_REGISTRY: Dict[str, Type[BaseVideoProvider]] = {
     "luma": LumaVideoProvider,
     "minimax": MinimaxVideoProvider,
     "colab_gpu": ColabGPUVideoProvider,
+    "blender_3d": Blender3DVideoProvider,
     "local_standard": ProceduralDraftFallbackProvider,
 }
 

@@ -32,6 +32,11 @@ def _get_ffmpeg_bin() -> str:
     venv_exe = Path(__file__).resolve().parent.parent.parent.parent / ".venv" / "Scripts" / "ffmpeg.exe"
     if venv_exe.exists():
         return str(venv_exe)
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        pass
     return "ffmpeg"
 
 

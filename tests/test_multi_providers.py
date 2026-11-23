@@ -23,16 +23,20 @@ from backend.services.ai_providers.character_manager import CharacterReferenceMa
 
 def test_video_provider_registry():
     """Verify all video providers (including Colab GPU) are registered with capabilities."""
-    expected = {"fal_kling", "runway", "luma", "minimax", "colab_gpu", "local_standard"}
+    expected = {"fal_kling", "runway", "luma", "minimax", "colab_gpu", "blender_3d", "local_standard"}
     assert set(VIDEO_PROVIDER_REGISTRY.keys()) == expected
 
     hub = VideoProviderHub()
     providers = hub.list_providers()
-    assert len(providers) == 6
+    assert len(providers) == 7
 
     local_prov = next(p for p in providers if p["id"] == "local_standard")
     assert local_prov["is_configured"] is True
     assert local_prov["cost_per_second_usd"] == 0.0
+
+    blender_prov = next(p for p in providers if p["id"] == "blender_3d")
+    assert blender_prov["is_configured"] is True
+    assert blender_prov["cost_per_second_usd"] == 0.0
 
     colab_prov = next(p for p in providers if p["id"] == "colab_gpu")
     assert colab_prov["cost_per_second_usd"] == 0.0
@@ -154,7 +158,8 @@ def test_studio_api_provider_endpoints():
     v_resp = client.get("/api/studio/video-providers")
     assert v_resp.status_code == 200
     v_data = v_resp.json()
-    assert len(v_data) == 6
+    assert len(v_data) == 7
+    assert any(p["id"] == "blender_3d" for p in v_data)
     assert any(p["id"] == "local_standard" for p in v_data)
     assert any(p["id"] == "colab_gpu" for p in v_data)
     assert any(p["id"] == "fal_kling" for p in v_data)

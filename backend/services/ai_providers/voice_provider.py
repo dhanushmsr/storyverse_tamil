@@ -3,7 +3,10 @@ import os
 import re
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
-from gtts import gTTS
+try:
+    from gtts import gTTS
+except ImportError:
+    gTTS = None
 import edge_tts
 from backend.services.ai_providers.base import BaseVoiceProvider
 from backend.agents.voice_agent.director import TamilVoiceDirector
