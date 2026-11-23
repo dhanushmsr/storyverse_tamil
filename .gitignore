@@ -25,8 +25,11 @@ media/subtitles/*
 !media/subtitles/.gitkeep
 media/background_music/*
 !media/background_music/.gitkeep
+!media/background_music/*.mp3
 media/character_references/*
 !media/character_references/.gitkeep
+!media/character_references/*.jpg
+!media/character_references/*.png
 media/test_motion/
 
 # IDE & OS

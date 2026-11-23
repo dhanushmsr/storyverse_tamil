@@ -1,0 +1,50 @@
+{
+  "title": "The Value of Small Savings – சின்ன சேமிப்பு, பெரிய மாற்றம்!",
+  "category": "life_lessons_moral_stories",
+  "tone": "funny_conversations_comedy",
+  "target_duration_seconds": 30.0,
+  "dialogue": [
+    {
+      "scene_index": 1,
+      "character": "person_1",
+      "text": "ஸ்டெல்லா, தினமும் 10 ரூபாய் சேமிச்சா என்ன பெரிய பணக்காரன் ஆகிட முடியுமா?",
+      "image": "assets/characters/velu_stella_tea_shop.jpg"
+    },
+    {
+      "scene_index": 2,
+      "character": "person_2",
+      "text": "ஏன் முடியாது வேலு! தினமும் 10 ரூபாய் சேமிச்சா, ஒரு வருஷத்துக்கு 3,650 ரூபாய் கிடைக்கும்!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 3,
+      "character": "person_1",
+      "text": "அப்படின்னா நான் தினமும் 100 ரூபாய் சேமிக்கிறேன்!",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 4,
+      "character": "person_2",
+      "text": "சூப்பர்! அப்போ தினமும் டீ குடிக்கிறதை நிறுத்திடுவியா?",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 5,
+      "character": "person_1",
+      "text": "அடடே! சேமிக்கிறதுக்காக சந்தோஷத்தையே விட்டுக்கொடுக்கணுமா?",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 6,
+      "character": "person_2",
+      "text": "அப்படியில்லை வேலு! சின்னச் சின்ன சேமிப்புதான் பெரிய மாற்றத்துக்கான ஆரம்பம். உனக்கு மகிழ்ச்சியும் இருக்கணும், சேமிப்பும் இருக்கணும்!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 7,
+      "character": "person_1",
+      "text": "சரி ஸ்டெல்லா... நாளையிலிருந்து ஒரு டீ மட்டும்!",
+      "image": "assets/characters/velu_stella_tea_shop.jpg"
+    }
+  ]
+}

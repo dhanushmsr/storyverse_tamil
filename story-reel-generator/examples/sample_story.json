@@ -1,0 +1,42 @@
+{
+  "title": "The Magic of Compounding (சேமிப்பின் ரகசியம்)",
+  "language": "ta-IN",
+  "target_duration_seconds": 30.0,
+  "dialogue": [
+    {
+      "scene_index": 1,
+      "character": "person_1",
+      "text": "நட்சத்திர நண்பா, தினமும் பத்து ரூபாய் சேமிச்சா நிஜமாவே பெரிய பணக்காரன் ஆகிட முடியுமா? எனக்கு சந்தேகமா இருக்கு!",
+      "english_translation": "Friend star, can saving just ten rupees a day really make someone wealthy? I am doubtful!",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 2,
+      "character": "person_2",
+      "text": "கண்டிப்பா Velu! ஒரு சின்ன ஆலமர விதைதான் காலப்போக்கில் வானுயர்ந்த மரமா வளருது. அதே மாதிரிதான் உன் சேமிப்பும்!",
+      "english_translation": "Definitely Velu! A tiny banyan seed grows into a sky-touching giant tree over time. Your savings work the exact same way!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 3,
+      "character": "person_1",
+      "text": "அப்படியா! ஆனா ஆரம்பத்துல ரொம்ப குறைவா தெரியுமே? பொறுமை ரொம்ப முக்கியமா?",
+      "english_translation": "Is that so! But in the beginning it looks so small? Is patience that crucial?",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 4,
+      "character": "person_2",
+      "text": "ஆமா! ஆரம்பத்துல மெதுவா இருந்தாலும், Compounding வட்டி மேல வட்டி சேர்ந்து ஒரு நாள் உன் வாழ்க்கையையே மாத்தும்!",
+      "english_translation": "Yes! Even if it starts slow, compounding adds interest upon interest until one day it transforms your whole life!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 5,
+      "character": "person_1",
+      "text": "அட அருமை! இன்னைக்கே என் சேமிப்பை தொடங்குறேன். நீங்களும் இன்றே ஆரம்பியுங்கள்!",
+      "english_translation": "Wonderful! I'm starting my savings today. You all start today too!",
+      "image": "assets/characters/person_1_reference.jpg"
+    }
+  ]
+}

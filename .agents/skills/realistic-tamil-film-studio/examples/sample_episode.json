@@ -1,0 +1,98 @@
+{
+  "episode_id": "TTT_EP001_DOCKER_VS_K8S",
+  "topic": "Docker Container vs Kubernetes in 30 Seconds",
+  "target_duration_seconds": 30,
+  "characters": {
+    "arun": {
+      "name": "Arun",
+      "age": 24,
+      "role": "Curious Junior Developer",
+      "wardrobe": "Navy-blue casual shirt, black trousers",
+      "voice_config": "edge-tts:ta-IN-ValluvarNeural (+2Hz, +4%)"
+    },
+    "karthik": {
+      "name": "Karthik",
+      "age": 26,
+      "role": "Senior Tech Lead",
+      "wardrobe": "Mustard-yellow hoodie, dark jeans",
+      "voice_config": "edge-tts:ta-IN-ValluvarNeural (-4Hz, -2%)"
+    }
+  },
+  "scenes": [
+    {
+      "scene_index": 1,
+      "duration_seconds": 5.0,
+      "character": "Arun",
+      "camera_framing": "Medium Close-Up (MCU)",
+      "camera_motion": "Slow 3% dolly push-in towards Arun",
+      "facial_expression": "Curious, animated, slight tilt of head with an energetic questioning smile",
+      "body_movement": "Leaning forward on standing desk, gesturing with left hand",
+      "environment_lighting": "Modern IT glass partition with warm wooden slats, soft daylight key, cool rim light separating dark hair from background",
+      "dialogue_spoken_tamil": "மச்சான், Docker-க்கும் Kubernetes-க்கும் என்னடா வித்தியாசம்? ரெண்டுமே Container-தானே?",
+      "dialogue_english_meaning": "Bro, what's the actual difference between Docker and Kubernetes? Aren't both just containers?",
+      "audio_instructions": "Energetic curious delivery, clear pronunciation of 'Docker' and 'Kubernetes'",
+      "broll_or_diagram": "Subtle glowing blue Docker whale icon floating beside Arun, question mark pop-up"
+    },
+    {
+      "scene_index": 2,
+      "duration_seconds": 6.0,
+      "character": "Karthik",
+      "camera_framing": "Medium Close-Up (MCU)",
+      "camera_motion": "Gentle handheld breathing camera, rack focus from background IT monitors to Karthik",
+      "facial_expression": "Calm, knowing smile, direct reassuring eye contact",
+      "body_movement": "Holding hot coffee mug, relaxed shoulder posture, nods affirmatively",
+      "environment_lighting": "Key light 45-degree angle, background bokeh of tech office greenery and dual monitors",
+      "dialogue_spoken_tamil": "ரொம்ப Simple Arun! ஒரு Ship-ல ஏத்துற சரக்கு பெட்டிதான் Docker Container. ஆனா அந்த கப்பலை வழிநடத்துற Captain-தான் Kubernetes!",
+      "dialogue_english_meaning": "Very simple Arun! The cargo box loaded onto a ship is the Docker Container. But the Captain steering the whole fleet is Kubernetes!",
+      "audio_instructions": "Warm grounded cadence, downward inflection on 'Kubernetes'",
+      "broll_or_diagram": "Side-by-side holographic analogy: Blue shipping container (Docker) alongside Ship Captain wheel (Kubernetes Helm)"
+    },
+    {
+      "scene_index": 3,
+      "duration_seconds": 6.5,
+      "character": "Arun",
+      "camera_framing": "Over-The-Shoulder (OTS) from behind Karthik looking at Arun",
+      "camera_motion": "Slow lateral pan left",
+      "facial_expression": "Sudden enlightenment, eyebrows raised, eyes wide with understanding",
+      "body_movement": "Snaps fingers on right hand, nods enthusiastically",
+      "environment_lighting": "Warm office interior light with soft backlight highlight",
+      "dialogue_spoken_tamil": "அடேங்கப்பா! அப்போ ஒரே ஒரு Container run பண்ண Docker போதும், ஆனா 100 Container-ஐ scale பண்ண Kubernetes வேணும், அப்டிதானே?",
+      "dialogue_english_meaning": "Aha! So to run a single container Docker is enough, but to scale 100 containers we need Kubernetes, right?",
+      "audio_instructions": "Fast energetic realization, rising inflection of excitement",
+      "broll_or_diagram": "Split graphic: '1 App = Docker' transitioning into '100+ Cluster Nodes = Kubernetes K8s'"
+    },
+    {
+      "scene_index": 4,
+      "duration_seconds": 7.5,
+      "character": "Karthik",
+      "camera_framing": "Medium Close-Up (MCU) with diagram overlay",
+      "camera_motion": "Slow smooth push-in",
+      "facial_expression": "Confident, proud mentor expression, pointing finger towards diagram",
+      "body_movement": "Points with index finger to holographic cluster diagram on the right half of the frame",
+      "environment_lighting": "Dynamic subtle cyan tech backlight kicking on Karthik's mustard hoodie",
+      "dialogue_spoken_tamil": "Exactly மச்சான்! Traffic அதிகமானா புது container உருவாக்குறது, Crash ஆனா restart பண்றதுன்னு எல்லா orchestration-யும் Kubernetes பாத்துக்கும்!",
+      "dialogue_english_meaning": "Exactly bro! Spawning new containers when traffic spikes, auto-restarting crashed pods—Kubernetes manages all that orchestration!",
+      "audio_instructions": "Authoritative yet friendly pace, slight pause before 'orchestration'",
+      "broll_or_diagram": "Animated mini-cluster showing auto-scaling pods: 1 -> 3 pods with green health checks"
+    },
+    {
+      "scene_index": 5,
+      "duration_seconds": 5.0,
+      "character": "Two-Shot",
+      "camera_framing": "Wide Two-Shot (Both Arun and Karthik side-by-side at developer station)",
+      "camera_motion": "Cinematic pull-out revealing the modern IT office",
+      "facial_expression": "Both smiling at camera, Arun nodding, Karthik gesturing towards viewer",
+      "body_movement": "Arun crosses arms happily, Karthik points toward camera lens",
+      "environment_lighting": "Full cinematic room light, warm practical office lamps",
+      "dialogue_spoken_tamil": "இப்போ Concept தெளிவாச்சா? நீங்க Docker use பண்றீங்களா இல்ல Kubernetes-ஆ? Comment-ல சொல்லுங்க, Follow Tamil Tech Talk!",
+      "dialogue_english_meaning": "Is the concept crystal clear now? Are you using Docker or Kubernetes? Tell us in the comments, and follow Tamil Tech Talk!",
+      "audio_instructions": "BGM volume swells up to -14dB, high-energy sign-off",
+      "broll_or_diagram": "Instagram Follow pill animation, animated like & comment icons"
+    }
+  ],
+  "audio_mix": {
+    "bgm_style": "Minimal Lo-Fi Chill Synth Tech Groove (100 BPM)",
+    "dialogue_ducking_level": -22.0,
+    "bgm_normal_level": -14.0
+  }
+}

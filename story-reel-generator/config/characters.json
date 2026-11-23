@@ -1,0 +1,65 @@
+{
+  "characters": {
+    "person_1": {
+      "id": "person_1",
+      "display_name": "Velu (Traditional Man)",
+      "description": "Traditional South Indian man in checkered lungi and white inner banyan / t-shirt with a curious, doubtful tone",
+      "visual_profile": {
+        "appearance": "Indian male, 35-40 years old, expressive facial features, inquisitive eyes with raised eyebrow",
+        "clothing": "Traditional colorful checkered cotton lungi (blue/green pattern) tied at waist, white inner cotton sleeveless banyan / round-neck t-shirt",
+        "reference_image": "assets/characters/person_1_reference.jpg",
+        "expression_style": "Curious, puzzled, doubtful, expressive hand gestures, deeply relatable",
+        "prompt_keywords": "photorealistic portrait of South Indian man, 38 years old, wearing traditional checkered cotton lungi and white cotton inner banyan, curious doubtful puzzled facial expression, one eyebrow raised, natural warm sunlight"
+      },
+      "voice_profile": {
+        "tone": "Casual, doubtful, curious, conversational",
+        "tts_engine": "edge-tts",
+        "default_voice": "ta-IN-ValluvarNeural",
+        "english_voice": "en-IN-PrabhatNeural",
+        "pitch": "+1Hz",
+        "rate": "+2%",
+        "volume": "+0%"
+      }
+    },
+    "person_2": {
+      "id": "person_2",
+      "display_name": "Stella (Star Mascot)",
+      "description": "Living four-pointed golden-yellow star mascot in dark blue pants with a warm, lovely light voice",
+      "visual_profile": {
+        "appearance": "Living anthropomorphic four-pointed golden star character, expressive warm eyes, adorable friendly smile, gentle celestial glow",
+        "clothing": "Dark blue pants tailored over bottom star points",
+        "reference_image": "assets/characters/person_2_reference.jpg",
+        "expression_style": "Warm, reassuring, wise, lovely, glowing with kindness, empathetic",
+        "prompt_keywords": "charming living four-pointed golden yellow star mascot character, wearing dark blue pants, cute friendly face, sparkling warm eyes, gentle reassuring smile, soft magical ambient glow"
+      },
+      "voice_profile": {
+        "tone": "Warm, lovely, light, reassuring, melodic",
+        "tts_engine": "edge-tts",
+        "default_voice": "ta-IN-PallaviNeural",
+        "english_voice": "en-IN-NeerjaNeural",
+        "pitch": "+3Hz",
+        "rate": "+0%",
+        "volume": "+0%"
+      }
+    }
+  },
+  "content_categories": [
+    "funny_conversations_comedy",
+    "life_lessons_moral_stories",
+    "family_caring",
+    "love_emotional_moments",
+    "motivation_confidence",
+    "interesting_facts_general_knowledge",
+    "friendship_relationships",
+    "science_technology_global_developments"
+  ],
+  "dialogue_defaults": {
+    "language": "ta-IN",
+    "target_total_duration": 30.0,
+    "silence_trim_db": -45,
+    "loudnorm_i": -16.0,
+    "loudnorm_lra": 11.0,
+    "loudnorm_tp": -1.5,
+    "bgm_volume_db": -22.0
+  }
+}

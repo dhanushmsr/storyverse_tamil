@@ -1,0 +1,113 @@
+{
+  "all_categories": [
+    "technical_education",
+    "funny_conversations_comedy",
+    "friendship_relationships",
+    "love_emotional_moments",
+    "family_caring",
+    "office_workplace_experiences",
+    "motivation_confidence",
+    "life_lessons_moral_stories",
+    "interesting_facts_general_knowledge",
+    "science_technology_global_developments"
+  ],
+  "skill_affinity": {
+    "realistic-tamil-film-studio": {
+      "primary": [
+        "technical_education",
+        "funny_conversations_comedy",
+        "office_workplace_experiences",
+        "friendship_relationships",
+        "science_technology_global_developments"
+      ],
+      "characters": [
+        "Arun",
+        "Karthik"
+      ],
+      "setting": "Modern Indian IT Office / Urban Tech Workspace",
+      "style": "Photorealistic cinematic, dialogue-driven, Tamil subtitles burned in safe zone"
+    },
+    "story-reel-generator": {
+      "primary": [
+        "life_lessons_moral_stories",
+        "funny_conversations_comedy",
+        "family_caring",
+        "love_emotional_moments",
+        "motivation_confidence",
+        "interesting_facts_general_knowledge"
+      ],
+      "characters": [
+        "Velu",
+        "Stella"
+      ],
+      "setting": "Village Verandah / Starry Sky / Whimsical & Relatable",
+      "style": "Character animation, clean visuals (NO burned subtitles), normalized audio"
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "TTT_EP001",
+      "studio": "realistic-tamil-film-studio",
+      "characters": [
+        "Arun",
+        "Karthik"
+      ],
+      "category": "technical_education",
+      "tone": "energetic_curious",
+      "title": "Docker vs Kubernetes in 30 Seconds",
+      "hook": "மச்சான், Docker-க்கும் Kubernetes-க்கும் என்னடா வித்தியாசம்?",
+      "punchline_or_lesson": "சரக்கு பெட்டி Docker Container, கப்பலை வழிநடத்துற Captain Kubernetes!",
+      "ending_cta": "Comment-ல சொல்லுங்க, Follow Tamil Tech Talk!"
+    },
+    {
+      "episode_id": "SRG_EP001",
+      "studio": "story-reel-generator",
+      "characters": [
+        "Velu",
+        "Stella"
+      ],
+      "category": "life_lessons_moral_stories",
+      "tone": "warm_motivational",
+      "title": "The Magic of Compounding (சேமிப்பின் ரகசியம்)",
+      "hook": "தினமும் பத்து ரூபாய் சேமிச்சா நிஜமாவே பெரிய பணக்காரன் ஆகிட முடியுமா?",
+      "punchline_or_lesson": "சின்ன ஆலமர விதை காலப்போக்கில் பெரிய மரமா வளருது, சேமிப்பும் அதேதான்!",
+      "ending_cta": "இன்றே உங்கள் சேமிப்பை தொடங்குங்கள்!"
+    },
+    {
+      "episode_id": "TTT_EP002_FRIDAY_DEPLOY",
+      "studio": "realistic-tamil-film-studio",
+      "characters": [
+        "Arun",
+        "Karthik"
+      ],
+      "category": "office_workplace_experiences",
+      "tone": "funny_conversations_comedy",
+      "title": "Friday 5 PM Production Release Comedy",
+      "hook": "மச்சான், Friday evening 5 PM-க்கு deploy பண்ணக்கூடாதுன்னு IT-ல ஏன்டா எல்லாரும் பதறுறாங்க?",
+      "punchline_or_lesson": "ஏன்னா அருண், Friday 5 PM deploy பண்றவன் Hero இல்ல, சனிக்கிழமை full-ஆ office-ல அழப்போற Zero!",
+      "ending_cta": "நீங்க Friday deploy பண்ணி மாட்டிருக்கீங்களா? Comment-ல சொல்லுங்க, Follow Tamil Tech Talk!",
+      "timestamp": "2026-11-23T11:58:46.378325"
+    },
+    {
+      "episode_id": "DAY01_SAVINGS",
+      "studio": "story-reel-generator",
+      "characters": [
+        "Velu",
+        "Stella"
+      ],
+      "category": "life_lessons_moral_stories",
+      "tone": "funny_lovely_life_lesson",
+      "title": "The Value of Small Savings – சின்ன சேமிப்பு, பெரிய மாற்றம்!",
+      "hook": "ஸ்டெல்லா, தினமும் 10 ரூபாய் சேமிச்சா என்ன பெரிய பணக்காரன் ஆகிட முடியுமா?",
+      "punchline_or_lesson": "சின்னச் சின்ன சேமிப்புதான் பெரிய மாற்றத்துக்கான ஆரம்பம். உனக்கு மகிழ்ச்சியும் இருக்கணும், சேமிப்பும் இருக்கணும்!",
+      "ending_cta": "சரி ஸ்டெல்லா... நாளையிலிருந்து ஒரு டீ மட்டும்!",
+      "timestamp": "2026-11-23T12:16:10.361004"
+    }
+  ],
+  "recent_topics": [
+    "Docker vs Kubernetes",
+    "The Magic of Compounding / Daily Savings",
+    "Friday 5 PM Production Release Comedy",
+    "The Value of Small Savings – சின்ன சேமிப்பு, பெரிய மாற்றம்!"
+  ]
+}

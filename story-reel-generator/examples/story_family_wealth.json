@@ -1,0 +1,44 @@
+{
+  "title": "The True Wealth of Home (அம்மாவின் அன்பும் வீட்டின் நிம்மதியும்)",
+  "language": "ta-IN",
+  "category": "family_caring",
+  "tone": "love_emotional_moments",
+  "target_duration_seconds": 30.0,
+  "dialogue": [
+    {
+      "scene_index": 1,
+      "character": "person_1",
+      "text": "நட்சத்திர நண்பா, ஊர்ல எல்லாரும் பெரிய பங்களா, கோடி கணக்குல பணம் இருந்தாதான் நிம்மதினு சொல்றாங்களே, அது உண்மையா?",
+      "english_translation": "Friend star, everyone in town says peace comes only with a huge mansion and crores of money, is that true?",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 2,
+      "character": "person_2",
+      "text": "இல்ல Velu! ஆயிரம் கோடி பணம் இருந்தாலும், சாயங்காலம் வீட்டுக்கு போகும்போது முகம் மலர வரவேற்க ஒரு அன்பு இல்லனா அந்த வீடு வெறும் சுவர்தான்!",
+      "english_translation": "No Velu! Even with thousands of crores, if there isn't loving family welcoming you with smiling faces, a house is just four empty walls!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 3,
+      "character": "person_1",
+      "text": "அடடா! அப்போ அம்மாவோட ஒரு வாய் சோறும், குடும்பத்தோட சந்தோஷமும்தான் உண்மையான சொத்தா?",
+      "english_translation": "Aha! So a mouthful of mom's home-cooked food and family happiness is the real treasure?",
+      "image": "assets/characters/person_1_reference.jpg"
+    },
+    {
+      "scene_index": 4,
+      "character": "person_2",
+      "text": "ஆமா Velu! அன்பு நிறைஞ்ச சின்ன குடிசையும் மனசுக்குள்ள ஒரு சொர்க்கம்தான். அதை எப்பவும் மறக்காதே!",
+      "english_translation": "Yes Velu! A humble home filled with genuine love is a heaven on earth. Never forget that!",
+      "image": "assets/characters/person_2_reference.jpg"
+    },
+    {
+      "scene_index": 5,
+      "character": "person_1",
+      "text": "ரொம்ப அழகா சொன்ன நண்பா! நீங்களும் உங்க குடும்பத்தை எப்பவும் அன்பா பாத்துக்கோங்க!",
+      "english_translation": "Beautifully said friend! You all cherish and love your family too!",
+      "image": "assets/characters/person_1_reference.jpg"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TamilTechTalkEpisodeSpec",
+  "description": "Production specification for a ~30-second Tamil Tech Talk vertical reel episode",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "topic",
+    "target_duration_seconds",
+    "characters",
+    "scenes",
+    "audio_mix"
+  ],
+  "properties": {
+    "episode_id": { "type": "string", "example": "TTT_EP001_DOCKER_VS_K8S" },
+    "topic": { "type": "string", "example": "Docker Container vs Kubernetes in 30 Seconds" },
+    "target_duration_seconds": { "type": "integer", "default": 30 },
+    "characters": {
+      "type": "object",
+      "properties": {
+        "arun": {
+          "type": "object",
+          "properties": {
+            "role": { "type": "string", "default": "Curious Junior Developer" },
+            "age": { "type": "integer", "default": 24 },
+            "wardrobe": { "type": "string", "default": "Navy-blue casual shirt, black trousers" },
+            "voice_engine": { "type": "string", "default": "edge-tts:ta-IN-ValluvarNeural(+2Hz,+4%)" }
+          }
+        },
+        "karthik": {
+          "type": "object",
+          "properties": {
+            "role": { "type": "string", "default": "Senior Tech Lead" },
+            "age": { "type": "integer", "default": 26 },
+            "wardrobe": { "type": "string", "default": "Mustard-yellow hoodie, dark jeans" },
+            "voice_engine": { "type": "string", "default": "edge-tts:ta-IN-ValluvarNeural(-4Hz,-2%)" }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_index",
+          "duration_seconds",
+          "character",
+          "dialogue_spoken_tamil",
+          "dialogue_english_meaning",
+          "camera_framing",
+          "camera_motion",
+          "facial_expression",
+          "body_movement",
+          "environment_lighting",
+          "broll_or_diagram"
+        ],
+        "properties": {
+          "scene_index": { "type": "integer" },
+          "duration_seconds": { "type": "number" },
+          "character": { "type": "string", "enum": ["Arun", "Karthik", "Two-Shot", "B-Roll"] },
+          "dialogue_spoken_tamil": { "type": "string" },
+          "dialogue_english_meaning": { "type": "string" },
+          "camera_framing": { "type": "string", "enum": ["Medium Close-Up", "Over-The-Shoulder", "Wide Two-Shot", "Close-Up", "Screen Insert"] },
+          "camera_motion": { "type": "string", "example": "Slow dolly push-in 3%" },
+          "facial_expression": { "type": "string" },
+          "body_movement": { "type": "string" },
+          "environment_lighting": { "type": "string" },
+          "broll_or_diagram": { "type": "string" }
+        }
+      }
+    },
+    "audio_mix": {
+      "type": "object",
+      "properties": {
+        "bgm_style": { "type": "string", "default": "Modern Lo-Fi Tech Beat, 100 BPM" },
+        "bgm_ducking_speech_db": { "type": "number", "default": -22.0 },
+        "bgm_normal_db": { "type": "number", "default": -14.0 },
+        "sfx_cues": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
